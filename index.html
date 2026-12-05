@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BROMOCOM - Electric Mesh Touring HUD</title>
+    <title>BROMOCOM - Komunikasi Touring Rider</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Rajdhani (untuk angka speedometer/HUD futuristik) -->
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Tone.js untuk efek suara radio walkie-talkie / roger beep -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <!-- Google Maps JavaScript API & Leaflet Fallback untuk Peta GPS Real-Time -->
@@ -26,20 +26,17 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        hud: ['Rajdhani', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            orange: '#00F0FF',       /* Electric Cyan Primary */
-                            orangeHover: '#00C8D6',  /* Deep Electric Cyan Hover */
-                            volt: '#B8FF00',         /* High-Voltage Electric Lime */
-                            electricBlue: '#2979FF', /* Electric Plasma Blue */
-                            darkBg: '#050811',       /* Deep Cyber Obsidian */
-                            cardBg: '#0B1120',       /* Futuristic Dark Slate */
-                            surface: '#111A2E',      /* Elevated Electric Surface */
-                            border: '#1E2D4A',       /* Cyber Grid Border */
-                            green: '#00FFA3',        /* Neon Mint Online */
-                            offline: '#38BDF8'       /* Mesh Sky Blue */
+                            orange: '#FF6B00',
+                            orangeHover: '#E55D00',
+                            darkBg: '#0B0E14',
+                            cardBg: '#151922',
+                            surface: '#1E2430',
+                            border: '#2A3140',
+                            green: '#16A34A',
+                            offline: '#38BDF8'
                         }
                     }
                 }
@@ -47,44 +44,13 @@
         }
     </script>
     <style>
-        /* Mencegah pull-to-refresh dan seleksi teks tidak sengaja di HP */
         body {
-            background-color: #03050A;
-            background-image: 
-                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.12) 0%, transparent 55%),
-                radial-gradient(circle at 85% 90%, rgba(41, 121, 255, 0.1) 0%, transparent 50%);
+            background-color: #07090D;
             color: #F8FAFC;
             overscroll-behavior-y: contain;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
         }
-        /* Grid cyber halus di latar belakang aplikasi */
-        .cyber-grid-bg {
-            background-image: 
-                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
-            background-size: 26px 26px;
-        }
-        /* Efek kaca futuristik dengan pendaran listrik */
-        .electric-card {
-            background: linear-gradient(145deg, rgba(14, 22, 40, 0.92), rgba(8, 13, 25, 0.96));
-            border: 1px solid rgba(0, 240, 255, 0.22);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(0, 240, 255, 0.15);
-        }
-        .electric-glow-btn {
-            background: linear-gradient(135deg, #00F0FF 0%, #2979FF 100%);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-        }
-        .electric-glow-btn:hover {
-            box-shadow: 0 0 28px rgba(0, 240, 255, 0.6);
-        }
-        .volt-badge {
-            background: rgba(184, 255, 0, 0.14);
-            color: #B8FF00;
-            border: 1px solid rgba(184, 255, 0, 0.45);
-            text-shadow: 0 0 8px rgba(184, 255, 0, 0.4);
-        }
-        /* Custom Scrollbar tersembunyi untuk nuansa aplikasi native */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -92,24 +58,21 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Animasi gelombang suara PTT Electric Cyan */
         @keyframes pulse-ring {
-            0% { transform: scale(0.95); opacity: 0.9; }
-            70% { transform: scale(1.32); opacity: 0; }
-            100% { transform: scale(1.32); opacity: 0; }
+            0% { transform: scale(0.95); opacity: 0.8; }
+            70% { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(1.3); opacity: 0; }
         }
         .ptt-pulse::before {
             content: '';
             position: absolute;
             inset: -10px;
             border-radius: 9999px;
-            border: 3px solid #00F0FF;
-            box-shadow: 0 0 20px #00F0FF;
-            animation: pulse-ring 1.3s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            border: 3px solid #FF6B00;
+            animation: pulse-ring 1.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
         }
-        /* Styling Peta Dark Mode & Fullscreen Kokpit */
         .leaflet-container {
-            background: #090E1A !important;
+            background: #14171F !important;
             font-family: 'Inter', sans-serif !important;
         }
         .leaflet-control-attribution {
@@ -119,47 +82,39 @@
             display: none !important;
         }
         @keyframes marker-pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.8); }
-            70% { box-shadow: 0 0 0 16px rgba(0, 240, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.75); }
+            70% { box-shadow: 0 0 0 14px rgba(255, 107, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
         }
         .rider-marker-me {
-            animation: marker-pulse 1.8s infinite;
+            animation: marker-pulse 2s infinite;
         }
     </style>
 </head>
-<body class="flex justify-center min-h-screen bg-[#03050A]">
+<body class="flex justify-center min-h-screen bg-[#07090D]">
 
     <!-- Mobile App Container -->
-    <div id="app-shell" class="relative w-full max-w-md bg-brand-darkBg cyber-grid-bg min-h-screen flex flex-col shadow-[0_0_50px_rgba(0,240,255,0.12)] border-x border-cyan-500/25 overflow-hidden">
+    <div id="app-shell" class="relative w-full max-w-md bg-brand-darkBg min-h-screen flex flex-col shadow-2xl border-x border-brand-border/60 overflow-hidden">
 
-        <!-- TOP HEADER BAR (Otomatis sembunyi saat di tab Kokpit Full-Map) -->
-        <header id="main-header" class="sticky top-0 z-30 bg-[#050811]/90 backdrop-blur-xl px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-cyan-500/25">
-            <!-- Logo BROMOCOM Futuristik -->
-            <div class="flex items-center gap-2.5">
-                <div class="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/50 shadow-[0_0_15px_rgba(0,240,255,0.25)]">
-                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+        <!-- TOP HEADER BAR -->
+        <header id="main-header" class="sticky top-0 z-30 bg-brand-darkBg/95 backdrop-blur-md px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-brand-border/50">
+            <!-- Logo BROMOCOM -->
+            <div class="flex items-center gap-2">
+                <div class="relative flex items-center">
+                    <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
                         <path d="M4 28L12 16H20L14 28H4Z" fill="#FFFFFF"/>
-                        <path d="M17 28L22 16H29L25 28H17Z" fill="#00F0FF"/>
-                        <path d="M16 11C19.5 8.5 24.5 8.5 28 11" stroke="#B8FF00" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M19 14C21.2 12.5 24.3 12.5 26.5 14" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M17 28L22 16H29L25 28H17Z" fill="#FF6B00"/>
+                        <path d="M16 11C19.5 8.5 24.5 8.5 28 11" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M19 14C21.2 12.5 24.3 12.5 26.5 14" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round"/>
                     </svg>
                 </div>
                 <div>
                     <div class="flex items-center">
-                        <span class="font-extrabold italic text-lg tracking-wider text-white">BROMO</span>
-                        <span class="font-extrabold italic text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] to-[#B8FF00] drop-shadow-[0_0_10px_rgba(0,240,255,0.5)]">COM</span>
+                        <span class="font-extrabold italic text-base tracking-tight text-white">BROMO</span>
+                        <span class="font-extrabold italic text-base tracking-tight text-brand-orange">COM</span>
                     </div>
-                    <p class="text-[9px] text-cyan-300/75 -mt-1 tracking-widest uppercase font-semibold">Electric Mesh • Ride Free</p>
+                    <p class="text-[9px] text-slate-400 -mt-1 tracking-wide">Stay connected. Ride free.</p>
                 </div>
-            </div>
-
-            <!-- Odometer & Status Toggle -->
-            <div class="flex items-center gap-2">
-                <button onclick="toggleConnectionMode()" id="network-pill" class="px-3 py-1.5 rounded-full bg-[#0C1528] border border-cyan-400/40 text-xs font-hud font-bold tracking-wider text-cyan-200 flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,240,255,0.2)] active:scale-95 transition">
-                    <i data-lucide="zap" class="w-3.5 h-3.5 text-[#B8FF00]"></i>
-                    <span id="odo-display">ODO 1.248 KM</span>
-                </button>
             </div>
         </header>
 
@@ -167,69 +122,68 @@
         <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
 
             <!-- ==================== VIEW 1: KONVOI (HOME) ==================== -->
-            <section id="view-konvoi" class="space-y-4">
+            <section id="view-konvoi" class="w-full space-y-4">
                 
-                <!-- User Profile Card Futuristik -->
-                <div class="electric-card rounded-2xl p-3.5 flex items-center justify-between gap-2 relative overflow-hidden">
-                    <div class="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-cyan-500/10 blur-xl pointer-events-none"></div>
-                    <div class="flex items-center gap-3 overflow-hidden relative z-10">
+                <!-- User Profile Card -->
+                <div class="bg-brand-cardBg border border-brand-border/80 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-lg">
+                    <div class="flex items-center gap-3 overflow-hidden">
                         <div onclick="openEditProfileModal()" class="relative shrink-0 cursor-pointer group">
                             <img id="profile-avatar-img" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=150&q=80" 
-                                 onerror="this.src='https://placehold.co/100x100/111A2E/00F0FF?text=RDR'" 
+                                 onerror="this.src='https://placehold.co/100x100/1E2430/FF6B00?text=RDR'" 
                                  alt="Avatar Rider" 
-                                 class="w-12 h-12 rounded-full object-cover border-2 border-[#00F0FF] shadow-[0_0_14px_rgba(0,240,255,0.45)] group-hover:opacity-80 transition">
-                            <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-gradient-to-r from-[#00F0FF] to-[#2979FF] flex items-center justify-center border-2 border-brand-cardBg">
-                                <i data-lucide="camera" class="w-2.5 h-2.5 text-slate-950"></i>
+                                 class="w-12 h-12 rounded-full object-cover border-2 border-brand-orange group-hover:opacity-80 transition">
+                            <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-brand-orange flex items-center justify-center border-2 border-brand-cardBg">
+                                <i data-lucide="camera" class="w-2.5 h-2.5 text-white"></i>
                             </span>
                         </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <h2 id="profile-display-name" class="font-extrabold text-base text-white truncate tracking-wide">Bro026</h2>
-                                <span id="profile-role-badge" class="px-1.5 py-0.5 text-[10px] font-extrabold rounded volt-badge">RIDER</span>
-                                <button onclick="toggleConnectionMode()" id="status-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-400/15 text-[#00FFA3] border border-[#00FFA3]/50 flex items-center gap-1 shadow-[0_0_10px_rgba(0,255,163,0.2)] active:scale-95 transition">
-                                    <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse"></span>
+                                <h2 id="profile-display-name" class="font-extrabold text-base text-white truncate">Bro026</h2>
+                                <span id="profile-role-badge" class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/40">RIDER</span>
+                                <button onclick="toggleConnectionMode()" id="status-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center gap-1 active:scale-95 transition">
+                                    <span id="status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                                     <span id="status-text">ONLINE</span>
                                 </button>
                             </div>
-                            <p id="active-bike-subtitle" class="text-xs text-cyan-100/75 truncate mt-0.5 flex items-center gap-1">
-                                <span class="text-[#00F0FF] font-bold">⚡</span> Motor Listrik • Polytron Fox-R "Bumblebee" • W2118NFO
+                            <p id="active-bike-subtitle" class="text-xs text-slate-400 truncate mt-0.5 flex items-center gap-1">
+                                <span class="text-brand-orange font-bold">o-o</span> Motor Listrik • Polytron Fox-R "Bumblebee" • W2118NFO
                             </p>
                         </div>
                     </div>
                     <!-- Tombol Edit Profil -->
-                    <button onclick="openEditProfileModal()" title="Edit Profil Rider" class="relative z-10 shrink-0 p-2 rounded-xl bg-cyan-950/60 hover:bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:text-white active:scale-90 transition">
+                    <button onclick="openEditProfileModal()" title="Edit Profil Rider" class="shrink-0 p-2 rounded-xl bg-brand-surface hover:bg-brand-orange/20 border border-brand-border hover:border-brand-orange/50 text-slate-300 hover:text-brand-orange active:scale-90 transition">
                         <i data-lucide="user-pen" class="w-4 h-4"></i>
                     </button>
                 </div>
 
                 <!-- Sub-Navigation Tabs: KONVOI | RIWAYAT | OFFLINE -->
-                <div class="bg-[#090F1D] p-1 rounded-2xl border border-cyan-500/25 grid grid-cols-3 gap-1 shadow-inner">
-                    <button onclick="switchSubTab('konvoi')" id="subtab-konvoi" class="py-2.5 rounded-xl text-xs font-extrabold tracking-wider electric-glow-btn text-slate-950 transition">
+                <div class="bg-brand-cardBg p-1 rounded-2xl border border-brand-border/80 grid grid-cols-3 gap-1">
+                    <button onclick="switchSubTab('konvoi')" id="subtab-konvoi" class="py-2.5 rounded-xl text-xs font-extrabold tracking-wider bg-brand-orange text-white shadow-md transition">
                         KONVOI
                     </button>
-                    <button onclick="switchSubTab('riwayat')" id="subtab-riwayat" class="py-2.5 rounded-xl text-xs font-bold tracking-wider text-slate-400 hover:text-cyan-300 transition">
+                    <button onclick="switchSubTab('riwayat')" id="subtab-riwayat" class="py-2.5 rounded-xl text-xs font-bold tracking-wider text-slate-400 hover:text-white transition">
                         RIWAYAT
                     </button>
-                    <button onclick="switchSubTab('offline')" id="subtab-offline" class="py-2.5 rounded-xl text-xs font-bold tracking-wider text-slate-400 hover:text-cyan-300 transition flex items-center justify-center gap-1">
+                    <button onclick="switchSubTab('offline')" id="subtab-offline" class="py-2.5 rounded-xl text-xs font-bold tracking-wider text-slate-400 hover:text-white transition flex items-center justify-center gap-1">
                         <span>OFFLINE</span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_6px_#00F0FF]"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
                     </button>
                 </div>
 
                 <!-- SUBTAB A: KONVOI UTAMA -->
-                <div id="content-subtab-konvoi" class="space-y-4">
+                <div id="content-subtab-konvoi" class="w-full space-y-4">
                     <!-- Motor Card + HUD Quick Launch -->
-                    <div class="electric-card rounded-2xl p-3.5 grid grid-cols-12 gap-3 items-center">
+                    <div class="bg-brand-cardBg border border-brand-border/80 rounded-2xl p-3.5 grid grid-cols-12 gap-3 items-center shadow-lg">
                         <!-- Left: Motor Preview -->
-                        <div class="col-span-5 flex flex-col items-center text-center bg-[#060A14]/90 rounded-xl p-2.5 border border-cyan-500/25">
-                            <div class="w-full h-20 rounded-lg overflow-hidden mb-2 relative flex items-center justify-center bg-gradient-to-b from-cyan-950/40 to-brand-darkBg">
+                        <div class="col-span-5 flex flex-col items-center text-center bg-brand-darkBg/70 rounded-xl p-2.5 border border-brand-border/60">
+                            <div class="w-full h-20 rounded-lg overflow-hidden mb-2 relative flex items-center justify-center bg-gradient-to-b from-slate-800/40 to-brand-darkBg">
                                 <img id="home-bike-img" src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&q=80" 
-                                     onerror="this.src='https://placehold.co/200x140/0B1120/00F0FF?text=MOTOR'"
+                                     onerror="this.src='https://placehold.co/200x140/151922/FF6B00?text=MOTOR'"
                                      alt="Motor" class="w-full h-full object-cover rounded-lg">
-                                <span id="home-bike-type-badge" class="absolute top-1 right-1 bg-slate-950/85 border border-[#B8FF00]/40 text-[9px] px-1.5 py-0.5 rounded text-[#B8FF00] font-bold">Motor Listrik</span>
+                                <span id="home-bike-type-badge" class="absolute top-1 right-1 bg-black/75 text-[9px] px-1.5 py-0.5 rounded text-amber-400 font-bold">Motor Listrik</span>
                             </div>
                             <p id="home-bike-name" class="text-xs font-bold text-white truncate w-full">Polytron Fox-R</p>
-                            <p id="home-bike-plate" class="text-[10px] font-mono text-cyan-400">W2118NFO</p>
+                            <p id="home-bike-plate" class="text-[10px] font-mono text-slate-400">W2118NFO</p>
                         </div>
 
                         <!-- Right: Info & Tombol Mulai Riding (HUD) -->
@@ -237,27 +191,27 @@
                             <div>
                                 <div class="flex items-center justify-between">
                                     <h3 class="font-extrabold text-sm text-white leading-tight">Siap Gas Touring?</h3>
-                                    <button onclick="openReportModal()" class="text-[10px] text-[#00F0FF] underline font-semibold">Lapor Bug</button>
+                                    <button onclick="openReportModal()" class="text-[10px] text-brand-orange underline font-semibold">Lapor Bug</button>
                                 </div>
-                                <p class="text-[11px] text-slate-300/80 mt-1 leading-relaxed">
-                                    Aktifkan kokpit HUD futuristik dengan peta real-time & intercom suara instan.
+                                <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                                    Aktifkan kokpit HUD dengan peta real-time & intercom suara instan.
                                 </p>
                             </div>
-                            <button onclick="switchMainTab('kokpit')" class="w-full py-3 px-3 rounded-xl electric-glow-btn active:scale-95 text-slate-950 font-extrabold text-xs tracking-wider flex items-center justify-center gap-2 transition">
-                                <i data-lucide="gauge" class="w-4 h-4 shrink-0 stroke-[2.5]"></i>
+                            <button onclick="switchMainTab('kokpit')" class="w-full py-3 px-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover active:scale-95 text-white font-extrabold text-xs tracking-wider shadow-lg shadow-brand-orange/25 flex items-center justify-center gap-2 transition">
+                                <i data-lucide="disc" class="w-4 h-4 shrink-0"></i>
                                 <span>MULAI RIDING (HUD)</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Card Gabung PIN / Buat Konvoi Baru -->
-                    <div class="electric-card rounded-2xl p-4 space-y-4">
+                    <div class="bg-brand-cardBg border border-brand-border/80 rounded-2xl p-4 space-y-4 shadow-lg">
                         <!-- Toggle Gabung / Buat -->
-                        <div class="bg-[#060A14] p-1 rounded-xl grid grid-cols-2 gap-1 border border-cyan-500/25">
-                            <button onclick="togglePinMode('join')" id="btn-mode-join" class="py-2.5 px-2 rounded-lg electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider transition">
+                        <div class="bg-brand-darkBg p-1 rounded-xl grid grid-cols-2 gap-1 border border-brand-border/60">
+                            <button onclick="togglePinMode('join')" id="btn-mode-join" class="py-2.5 px-2 rounded-lg bg-brand-orange text-white font-extrabold text-xs tracking-wider shadow transition">
                                 GABUNG PIN
                             </button>
-                            <button onclick="togglePinMode('create')" id="btn-mode-create" class="py-2.5 px-2 rounded-lg text-slate-400 font-bold text-xs tracking-wider hover:text-cyan-300 transition leading-tight">
+                            <button onclick="togglePinMode('create')" id="btn-mode-create" class="py-2.5 px-2 rounded-lg text-slate-400 font-bold text-xs tracking-wider hover:text-white transition leading-tight">
                                 BUAT KONVOI BARU
                             </button>
                         </div>
@@ -266,20 +220,20 @@
                         <div id="panel-join-pin" class="space-y-3">
                             <div>
                                 <h3 class="font-extrabold text-base text-white">Masukkan 4 Digit PIN Konvoi</h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Dapatkan kode PIN dari Road Captain atau teman riding Anda (Coba: <span class="text-[#B8FF00] font-mono font-bold">2026</span>)</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Dapatkan kode PIN dari Road Captain atau teman riding Anda (Coba: <span class="text-brand-orange font-mono font-bold">2026</span>)</p>
                             </div>
 
                             <!-- 4 Digit PIN Inputs -->
                             <div class="grid grid-cols-4 gap-2.5 pt-1">
-                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-[#080E1C] border-2 border-cyan-500/30 focus:border-[#00F0FF] focus:shadow-[0_0_15px_rgba(0,240,255,0.35)] rounded-xl text-center text-2xl font-hud font-extrabold text-[#00F0FF] outline-none transition" oninput="handlePinInput(this, 0)" onkeydown="handlePinKeydown(event, 0)">
-                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-[#080E1C] border-2 border-cyan-500/30 focus:border-[#00F0FF] focus:shadow-[0_0_15px_rgba(0,240,255,0.35)] rounded-xl text-center text-2xl font-hud font-extrabold text-[#00F0FF] outline-none transition" oninput="handlePinInput(this, 1)" onkeydown="handlePinKeydown(event, 1)">
-                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-[#080E1C] border-2 border-cyan-500/30 focus:border-[#00F0FF] focus:shadow-[0_0_15px_rgba(0,240,255,0.35)] rounded-xl text-center text-2xl font-hud font-extrabold text-[#00F0FF] outline-none transition" oninput="handlePinInput(this, 2)" onkeydown="handlePinKeydown(event, 2)">
-                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-[#080E1C] border-2 border-cyan-500/30 focus:border-[#00F0FF] focus:shadow-[0_0_15px_rgba(0,240,255,0.35)] rounded-xl text-center text-2xl font-hud font-extrabold text-[#00F0FF] outline-none transition" oninput="handlePinInput(this, 3)" onkeydown="handlePinKeydown(event, 3)">
+                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-brand-surface border-2 border-brand-border focus:border-brand-orange rounded-xl text-center text-2xl font-extrabold text-white outline-none transition" oninput="handlePinInput(this, 0)" onkeydown="handlePinKeydown(event, 0)">
+                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-brand-surface border-2 border-brand-border focus:border-brand-orange rounded-xl text-center text-2xl font-extrabold text-white outline-none transition" oninput="handlePinInput(this, 1)" onkeydown="handlePinKeydown(event, 1)">
+                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-brand-surface border-2 border-brand-border focus:border-brand-orange rounded-xl text-center text-2xl font-extrabold text-white outline-none transition" oninput="handlePinInput(this, 2)" onkeydown="handlePinKeydown(event, 2)">
+                                <input type="tel" maxlength="1" class="pin-box w-full h-14 bg-brand-surface border-2 border-brand-border focus:border-brand-orange rounded-xl text-center text-2xl font-extrabold text-white outline-none transition" oninput="handlePinInput(this, 3)" onkeydown="handlePinKeydown(event, 3)">
                             </div>
 
-                            <button onclick="joinConvoy()" class="w-full py-3.5 rounded-xl electric-glow-btn active:scale-[0.98] text-slate-950 font-extrabold text-sm tracking-wider flex items-center justify-center gap-2 transition mt-2">
+                            <button onclick="joinConvoy()" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover active:scale-[0.98] text-white font-extrabold text-sm tracking-wider shadow-lg shadow-brand-orange/30 flex items-center justify-center gap-2 transition mt-2">
                                 <span>GABUNG KONVOI SEKARANG</span>
-                                <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </button>
                         </div>
 
@@ -291,72 +245,80 @@
                             </div>
                             <div class="space-y-2.5">
                                 <div>
-                                    <label class="text-[11px] font-semibold text-cyan-300/80">Nama Rombongan / Rute</label>
-                                    <input id="new-convoy-name" type="text" value="Sunmori Bromo Via Tosari" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#080E1C] border border-cyan-500/30 text-sm text-white focus:border-[#00F0FF] outline-none">
+                                    <label class="text-[11px] font-semibold text-slate-400">Nama Rombongan / Rute</label>
+                                    <input id="new-convoy-name" type="text" value="Sunmori Bromo Via Tosari" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-brand-surface border border-brand-border text-sm text-white focus:border-brand-orange outline-none">
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label class="text-[11px] font-semibold text-cyan-300/80">PIN Room Otomatis</label>
-                                        <div class="mt-1 px-3.5 py-2.5 rounded-xl bg-[#060A14] border border-cyan-500/30 text-sm font-mono font-bold text-[#B8FF00] flex items-center justify-between">
+                                        <label class="text-[11px] font-semibold text-slate-400">PIN Room Otomatis</label>
+                                        <div class="mt-1 px-3.5 py-2.5 rounded-xl bg-brand-darkBg border border-brand-border text-sm font-mono font-bold text-brand-orange flex items-center justify-between">
                                             <span id="generated-pin">8492</span>
-                                            <button onclick="regeneratePin()" class="text-cyan-400 hover:text-white"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></button>
+                                            <button onclick="regeneratePin()" class="text-slate-400 hover:text-white"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></button>
                                         </div>
                                     </div>
                                     <div>
-                                        <label class="text-[11px] font-semibold text-cyan-300/80">Mode Jaringan</label>
-                                        <div class="mt-1 px-3 py-2.5 rounded-xl bg-[#060A14] border border-cyan-500/30 text-xs font-bold text-[#00FFA3] flex items-center gap-1.5">
+                                        <label class="text-[11px] font-semibold text-slate-400">Mode Jaringan</label>
+                                        <div class="mt-1 px-3.5 py-2.5 rounded-xl bg-brand-darkBg border border-brand-border text-xs font-bold text-emerald-400 flex items-center gap-1.5">
                                             <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
                                             <span>Hybrid Mesh</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <button onclick="createNewConvoy()" class="w-full py-3.5 rounded-xl electric-glow-btn active:scale-[0.98] text-slate-950 font-extrabold text-sm tracking-wider flex items-center justify-center gap-2 transition">
-                                <i data-lucide="radio" class="w-4 h-4 stroke-[2.5]"></i>
+                            <button onclick="createNewConvoy()" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover active:scale-[0.98] text-white font-extrabold text-sm tracking-wider shadow-lg shadow-brand-orange/30 flex items-center justify-center gap-2 transition">
+                                <i data-lucide="radio" class="w-4 h-4"></i>
                                 <span>BUKA CHANNEL KONVOI</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- Active Room Banner -->
-                    <div id="active-convoy-banner" class="bg-gradient-to-r from-[#0E1B33] to-[#0B1120] border border-[#00F0FF]/50 rounded-2xl p-3.5 flex items-center justify-between shadow-[0_0_20px_rgba(0,240,255,0.12)]">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-[#00F0FF]/15 border border-[#00F0FF] flex items-center justify-center text-[#00F0FF] shadow-[0_0_12px_rgba(0,240,255,0.3)]">
-                                <i data-lucide="users" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse"></span>
-                                    <span class="text-[10px] font-bold text-[#00FFA3] uppercase tracking-wider">Channel Aktif • PIN <span id="banner-pin">2026</span></span>
+                    <div id="active-convoy-banner" class="hidden bg-gradient-to-r from-[#1D2432] to-[#151922] border border-brand-orange/50 rounded-2xl p-3.5 space-y-3 shadow-lg">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-brand-orange/20 border border-brand-orange flex items-center justify-center text-brand-orange shrink-0">
+                                    <i data-lucide="users" class="w-5 h-5"></i>
                                 </div>
-                                <h4 id="banner-title" class="text-xs font-extrabold text-white mt-0.5">Touring Pantura Squad</h4>
-                                <p class="text-[11px] text-cyan-200/70">4 Rider Terhubung • Audio Intercom Siap</p>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                                        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider truncate">Channel Aktif • PIN <span id="banner-pin">2026</span></span>
+                                    </div>
+                                    <h4 id="banner-title" class="text-xs font-extrabold text-white mt-0.5 truncate">Room Konvoi Aktif</h4>
+                                    <p id="banner-member-count" class="text-[11px] text-slate-400 truncate">1 Rider (Menunggu rider lain gabung PIN)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="openShareRoomModal()" title="Bagikan PIN & Link Room" class="p-2 rounded-xl bg-brand-surface hover:bg-brand-orange/20 border border-brand-border hover:border-brand-orange/50 text-brand-orange active:scale-90 transition">
+                                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="switchMainTab('kokpit')" class="px-3.5 py-2 rounded-xl bg-brand-orange text-white text-xs font-bold shrink-0">
+                                    Masuk
+                                </button>
                             </div>
                         </div>
-                        <button onclick="switchMainTab('kokpit')" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-[#00F0FF] text-[#00F0FF] hover:text-slate-950 text-xs font-extrabold border border-[#00F0FF]/50 transition">
-                            Masuk
-                        </button>
+                        <div id="banner-members-list" class="pt-2.5 border-t border-brand-border/60 space-y-1.5"></div>
                     </div>
                 </div>
 
                 <!-- SUBTAB B: RIWAYAT TOURING -->
-                <div id="content-subtab-riwayat" class="hidden space-y-3">
+                <div id="content-subtab-riwayat" class="hidden w-full space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-sm text-white">Log Perjalanan & Telemetry</h3>
-                        <span class="text-[11px] font-mono text-[#00F0FF]">Total: 1.248 KM</span>
+                        <span class="text-[11px] text-slate-400">Total: 1.248 KM</span>
                     </div>
 
                     <!-- Item Riwayat 1 -->
-                    <div class="electric-card rounded-2xl p-3.5 space-y-2.5">
+                    <div class="bg-brand-cardBg border border-brand-border/80 rounded-2xl p-3.5 space-y-2.5">
                         <div class="flex items-start justify-between">
                             <div>
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#00FFA3]/15 text-[#00FFA3] border border-[#00FFA3]/30">SELESAI • HYBRID</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400">SELESAI • HYBRID</span>
                                 <h4 class="font-extrabold text-sm text-white mt-1">Surabaya → Gunung Bromo</h4>
                                 <p class="text-[11px] text-slate-400">Minggu, 29 Nov 2026 • 6 Rider</p>
                             </div>
-                            <span class="text-xs font-mono font-bold text-[#B8FF00]">118.4 KM</span>
+                            <span class="text-xs font-mono font-bold text-brand-orange">118.4 KM</span>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-cyan-500/20 text-center">
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
                             <div>
                                 <p class="text-[10px] text-slate-400">Durasi</p>
                                 <p class="text-xs font-bold text-white">3j 42m</p>
@@ -367,57 +329,42 @@
                             </div>
                             <div>
                                 <p class="text-[10px] text-slate-400">Mesh Hop</p>
-                                <p class="text-xs font-bold text-[#00F0FF]">100% Stabil</p>
+                                <p class="text-xs font-bold text-emerald-400">100% Stabil</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- SUBTAB C: OFFLINE MESH RADAR & P2P -->
-                <div id="content-subtab-offline" class="hidden space-y-3">
-                    <div class="bg-gradient-to-br from-[#0A1E3F] to-[#0B1120] border border-[#00F0FF]/45 rounded-2xl p-4 space-y-3 shadow-[0_0_25px_rgba(0,240,255,0.12)]">
-                        <div class="flex items-start justify-between">
+                <div id="content-subtab-offline" class="hidden w-full space-y-3">
+                    <div class="bg-gradient-to-br from-[#0F233C] to-brand-cardBg border border-sky-500/40 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
                             <div>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/40">BLUETOOTH LE + WI-FI DIRECT</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">BLUETOOTH LE + WI-FI DIRECT</span>
                                 <h3 class="font-extrabold text-base text-white mt-1.5">BROMOCOM Offline Node</h3>
                                 <p class="text-xs text-slate-300 mt-0.5">Tetap terhubung di gunung, hutan, atau blankspot tanpa kuota internet & sinyal BTS.</p>
                             </div>
-                            <button onclick="scanOfflineNodes()" id="btn-scan-mesh" class="p-2.5 rounded-xl electric-glow-btn text-slate-950 active:scale-95 transition">
+                            <button onclick="scanOfflineNodes()" id="btn-scan-mesh" class="p-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold shrink-0 active:scale-95 transition">
                                 <i data-lucide="radar" class="w-5 h-5"></i>
                             </button>
                         </div>
 
-                        <!-- Simulasi Daftar Node Terdekat -->
+                        <!-- Daftar Node Terdekat -->
                         <div class="space-y-2 pt-1">
-                            <p class="text-[11px] font-bold text-[#00F0FF] uppercase tracking-wider">Perangkat Rider Terdeteksi (Multi-Hop)</p>
+                            <div class="flex items-center justify-between">
+                                <p class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Perangkat Rider Terdeteksi (Room Mesh)</p>
+                                <span id="offline-nodes-count" class="text-[10px] font-mono font-bold text-slate-400">0 Rider</span>
+                            </div>
                             <div id="offline-nodes-list" class="space-y-2">
-                                <!-- Node 1 -->
-                                <div class="bg-[#060A14]/90 border border-cyan-500/25 rounded-xl p-2.5 flex items-center justify-between">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="w-8 h-8 rounded-lg bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40 flex items-center justify-center font-bold text-xs">H1</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">Raka_NMAX (Road Captain)</p>
-                                            <p class="text-[10px] text-slate-400">Direct Hop • Jarak ~120m • Sinyal -58 dBm</p>
-                                        </div>
-                                    </div>
-                                    <span class="px-2 py-0.5 rounded bg-[#00FFA3]/15 text-[#00FFA3] text-[10px] font-bold">TERHUBUNG</span>
-                                </div>
-                                <!-- Node 2 -->
-                                <div class="bg-[#060A14]/90 border border-cyan-500/25 rounded-xl p-2.5 flex items-center justify-between">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="w-8 h-8 rounded-lg bg-[#B8FF00]/20 text-[#B8FF00] border border-[#B8FF00]/40 flex items-center justify-center font-bold text-xs">H2</div>
-                                        <div>
-                                            <p class="text-xs font-bold text-white">Dimas_ADV160 (Sweeper)</p>
-                                            <p class="text-[10px] text-slate-400">Relay via Raka_NMAX • Jarak ~650m</p>
-                                        </div>
-                                    </div>
-                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold">MESH RELAY</span>
+                                <div class="bg-brand-darkBg/80 border border-dashed border-brand-border rounded-xl p-4 text-center space-y-1">
+                                    <p class="text-xs font-bold text-slate-300">Belum ada rider terdeteksi di room</p>
+                                    <p class="text-[10px] text-slate-400">Gabung atau buat room menggunakan 4-Digit PIN Konvoi untuk melihat daftar anggota & profil rider.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <button onclick="activateOfflineModeAndRide()" class="w-full py-3 rounded-xl electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider transition">
-                            AKTIFKAN MODE OFFLINE & BUKA KOKPIT
+                        <button onclick="activateOfflineModeAndRide()" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs tracking-wider transition">
+                            MASUK KOKPIT OFFLINE MESH
                         </button>
                     </div>
                 </div>
@@ -425,53 +372,57 @@
             </section>
 
             <!-- ==================== VIEW 2: KOKPIT (FULLSCREEN MAPS & FLOATING HUD) ==================== -->
-            <section id="view-kokpit" class="hidden fixed inset-0 w-full max-w-md mx-auto z-20 bg-[#090E1A] overflow-hidden">
+            <section id="view-kokpit" class="hidden fixed inset-0 w-full max-w-md mx-auto z-20 bg-[#14171F] overflow-hidden">
                 
                 <!-- 1. FULLSCREEN REAL-TIME MAPS CANVAS -->
                 <div id="realtime-map" class="w-full h-full z-10"></div>
 
                 <!-- 2. TOP FLOATING PILL BAR -->
                 <div class="absolute top-3 left-3 right-3 z-[1000] pointer-events-auto">
-                    <div class="bg-[#080E1C]/90 backdrop-blur-xl border border-cyan-500/40 rounded-2xl p-1.5 flex items-center justify-between gap-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.75)]">
+                    <div class="bg-[#181D27]/95 backdrop-blur-md border border-white/10 rounded-2xl p-1.5 flex items-center justify-between gap-1.5 shadow-2xl">
                         <!-- Status Online / Offline Pill -->
-                        <button onclick="toggleConnectionMode()" id="kokpit-status-pill" class="px-3 py-1.5 rounded-xl bg-[#0F192E] border border-cyan-500/30 text-xs font-extrabold text-cyan-200 flex items-center gap-1.5 active:scale-95 transition shrink-0">
-                            <span id="kokpit-status-dot" class="w-2 h-2 rounded-full bg-[#00FFA3] shadow-[0_0_8px_#00FFA3]"></span>
+                        <button onclick="toggleConnectionMode()" id="kokpit-status-pill" class="px-3 py-1.5 rounded-xl bg-[#222836] border border-white/5 text-xs font-extrabold text-slate-300 flex items-center gap-1.5 active:scale-95 transition shrink-0">
+                            <span id="kokpit-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             <span id="kokpit-status-text">ONLINE</span>
                         </button>
 
                         <!-- Mode Solo / Konvoi Pill -->
-                        <button onclick="toggleRidingMode()" id="kokpit-mode-pill" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-[#0F192E] border border-cyan-500/30 text-xs font-bold text-white flex items-center justify-between gap-1 active:scale-95 transition">
+                        <button onclick="toggleRidingMode()" id="kokpit-mode-pill" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-[#222836] border border-white/5 text-xs font-bold text-white flex items-center justify-between gap-1 active:scale-95 transition">
                             <div class="flex items-center gap-1.5 truncate">
-                                <span id="kokpit-mode-dot" class="w-2 h-2 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF] shrink-0"></span>
-                                <span id="kokpit-mode-label" class="truncate">Mode Konvoi • 2026</span>
+                                <span id="kokpit-mode-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span id="kokpit-mode-label" class="truncate">Mode Solo • Telemetry</span>
                             </div>
-                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
                         </button>
 
-                        <!-- Tombol Recenter Navigasi Electric Cyan -->
-                        <button onclick="recenterMap()" title="Pusatkan Peta ke Lokasi Saya" class="p-2 rounded-xl bg-[#0F192E] border border-cyan-500/35 text-[#00F0FF] hover:text-white active:scale-95 transition shrink-0">
+                        <!-- Tombol Recenter Navigasi Biru -->
+                        <button onclick="recenterMap()" title="Pusatkan Peta ke Lokasi Saya" class="p-2 rounded-xl bg-[#222836] border border-white/5 text-sky-400 hover:text-sky-300 active:scale-95 transition shrink-0">
                             <i data-lucide="navigation" class="w-4 h-4"></i>
                         </button>
 
                         <!-- Tombol Menu Laci Radio & Sinyal Cepat -->
-                        <button onclick="toggleKokpitDrawer()" title="Log Suara & Sinyal Cepat" class="p-2 rounded-xl bg-[#0F192E] border border-cyan-500/35 text-white hover:text-[#00F0FF] active:scale-95 transition shrink-0">
+                        <button onclick="toggleKokpitDrawer()" title="Log Suara & Sinyal Cepat" class="p-2 rounded-xl bg-[#222836] border border-white/5 text-white hover:text-brand-orange active:scale-95 transition shrink-0">
                             <i data-lucide="menu" class="w-4 h-4"></i>
                         </button>
                     </div>
 
                     <!-- Sub-indicator Status Bicara (Muncul saat PTT ditekan) -->
-                    <div id="kokpit-tx-banner" class="hidden mt-2 mx-auto w-fit px-4 py-1 rounded-full electric-glow-btn text-slate-950 text-[11px] font-extrabold tracking-wider animate-pulse flex items-center gap-1.5">
+                    <div id="kokpit-tx-banner" class="hidden mt-2 mx-auto w-fit px-4 py-1 rounded-full bg-brand-orange text-white text-[11px] font-extrabold tracking-wider shadow-lg animate-pulse flex items-center gap-1.5">
                         <i data-lucide="radio" class="w-3.5 h-3.5"></i>
                         <span>MENGIRIM SUARA KE ROMBONGAN...</span>
                     </div>
                 </div>
 
                 <!-- 3. SLIDE-UP TACTICAL DRAWER (Sinyal Cepat & Log Intercom Rombongan) -->
-                <div id="kokpit-drawer" class="hidden absolute bottom-[174px] left-3 right-3 z-[1000] bg-[#080E1C]/95 backdrop-blur-xl border border-cyan-500/45 rounded-2xl p-3.5 space-y-3 shadow-[0_0_35px_rgba(0,240,255,0.2)] transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-extrabold text-[#00F0FF] uppercase tracking-wider">Sinyal Cepat & Log Intercom</span>
-                        <div class="flex items-center gap-2">
-                            <button onclick="toggleSimulationSpeed()" id="btn-sim-ride" class="px-2 py-0.5 rounded bg-cyan-950/70 border border-cyan-500/40 text-[10px] font-bold text-[#B8FF00]">
+                <div id="kokpit-drawer" class="hidden absolute bottom-[174px] left-3 right-3 z-[1000] bg-[#151922]/95 backdrop-blur-xl border border-brand-border rounded-2xl p-3.5 space-y-3 shadow-2xl transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Sinyal Cepat & Log Intercom</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openShareRoomModal()" class="px-2 py-0.5 rounded bg-brand-orange/20 border border-brand-orange/40 text-[10px] font-bold text-brand-orange flex items-center gap-1 active:scale-95 transition">
+                                <i data-lucide="share-2" class="w-3 h-3"></i>
+                                <span>Share Room</span>
+                            </button>
+                            <button onclick="toggleSimulationSpeed()" id="btn-sim-ride" class="px-2 py-0.5 rounded bg-brand-surface border border-brand-border text-[10px] font-bold text-emerald-400">
                                 Simulasi Gas: ON
                             </button>
                             <button onclick="toggleKokpitDrawer()" class="text-slate-400 hover:text-white">
@@ -482,70 +433,64 @@
 
                     <!-- 4 Tombol Sinyal Cepat -->
                     <div class="grid grid-cols-4 gap-2">
-                        <button onclick="sendQuickAlert('⚠️ Awas Lubang / Jalan Rusak!', 'warning')" class="p-2 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 flex flex-col items-center gap-1 active:scale-90 transition">
+                        <button onclick="sendQuickAlert('⚠️ Awas Lubang / Jalan Rusak!', 'warning')" class="p-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 flex flex-col items-center gap-1 active:scale-90 transition">
                             <i data-lucide="alert-triangle" class="w-4 h-4"></i>
                             <span class="text-[10px] font-bold">Lubang</span>
                         </button>
-                        <button onclick="sendQuickAlert('⚡ Butuh Isi Bensin / Cas EV!', 'fuel')" class="p-2 rounded-xl bg-[#00F0FF]/15 border border-[#00F0FF]/50 text-[#00F0FF] flex flex-col items-center gap-1 active:scale-90 transition">
-                            <i data-lucide="zap" class="w-4 h-4"></i>
+                        <button onclick="sendQuickAlert('⛽ Butuh Isi Bensin / Cas EV!', 'fuel')" class="p-2 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 flex flex-col items-center gap-1 active:scale-90 transition">
+                            <i data-lucide="fuel" class="w-4 h-4"></i>
                             <span class="text-[10px] font-bold">SPBU/Cas</span>
                         </button>
-                        <button onclick="sendQuickAlert('🛑 Stop / Istirahat Sebentar!', 'stop')" class="p-2 rounded-xl bg-rose-500/15 border border-rose-500/50 text-rose-300 flex flex-col items-center gap-1 active:scale-90 transition">
+                        <button onclick="sendQuickAlert('🛑 Stop / Istirahat Sebentar!', 'stop')" class="p-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 flex flex-col items-center gap-1 active:scale-90 transition">
                             <i data-lucide="hand" class="w-4 h-4"></i>
                             <span class="text-[10px] font-bold">Stop</span>
                         </button>
-                        <button onclick="sendQuickAlert('👍 Formasi Aman, Lanjut Gas!', 'ok')" class="p-2 rounded-xl bg-[#B8FF00]/15 border border-[#B8FF00]/50 text-[#B8FF00] flex flex-col items-center gap-1 active:scale-90 transition">
+                        <button onclick="sendQuickAlert('👍 Formasi Aman, Lanjut Gas!', 'ok')" class="p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 flex flex-col items-center gap-1 active:scale-90 transition">
                             <i data-lucide="thumbs-up" class="w-4 h-4"></i>
                             <span class="text-[10px] font-bold">Aman</span>
                         </button>
                     </div>
 
                     <!-- Live Radio Log -->
-                    <div id="radio-feed" class="h-24 overflow-y-auto no-scrollbar space-y-1.5 text-xs bg-[#050811]/90 p-2.5 rounded-xl border border-cyan-500/25">
+                    <div id="radio-feed" class="h-24 overflow-y-auto no-scrollbar space-y-1.5 text-xs bg-brand-darkBg/90 p-2.5 rounded-xl border border-brand-border/60">
                         <div class="flex items-start gap-2">
-                            <span class="text-[#00FFA3] font-bold shrink-0">[RC] Raka:</span>
-                            <span class="text-slate-300">Cek audio semua, persiapan masuk jalur tanjakan.</span>
-                        </div>
-                        <div class="flex items-start gap-2">
-                            <span class="text-[#00F0FF] font-bold shrink-0">[SWP] Dimas:</span>
-                            <span class="text-slate-300">Barisan belakang lengkap 4 motor, jarak aman.</span>
+                            <span class="text-emerald-400 font-bold shrink-0">[SISTEM]:</span>
+                            <span class="text-slate-300">Mode Solo aktif. Gabung PIN room konvoi untuk melihat & berkomunikasi dengan rider lain.</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 4. BOTTOM FLOATING CONTROL DOCK -->
                 <div class="absolute bottom-[68px] left-3 right-3 z-[1000] flex flex-col items-center pointer-events-auto">
-                    <!-- Electric Cyan Drawer Handle Tab -->
-                    <button onclick="toggleKokpitDrawer()" title="Buka Panel Sinyal & Log Suara" class="w-24 h-3.5 electric-glow-btn rounded-t-xl flex items-center justify-center active:scale-95 transition">
-                        <span class="w-5 h-0.5 bg-slate-950/80 rounded-full"></span>
+                    <!-- Orange Drawer Handle Tab -->
+                    <button onclick="toggleKokpitDrawer()" title="Buka Panel Sinyal & Log Suara" class="w-24 h-3.5 bg-brand-orange hover:bg-brand-orangeHover rounded-t-xl flex items-center justify-center shadow-lg active:scale-95 transition">
+                        <span class="w-5 h-0.5 bg-white/80 rounded-full"></span>
                     </button>
 
-                    <!-- Main Dark Cyber Floating Card -->
-                    <div class="w-full bg-[#080E1C]/95 backdrop-blur-xl border border-cyan-500/45 rounded-3xl px-5 py-3.5 flex items-center justify-between shadow-[0_10px_40px_rgba(0,0,0,0.85)]">
+                    <!-- Main Dark Floating Card -->
+                    <div class="w-full bg-[#151922]/95 backdrop-blur-xl border border-white/10 rounded-3xl px-5 py-3.5 flex items-center justify-between shadow-[0_10px_40px_rgba(0,0,0,0.75)]">
                         
-                        <!-- Kiri: Speedometer Digital Futuristik -->
+                        <!-- Kiri: Speedometer Digital Real-Time -->
                         <div class="min-w-[88px]">
                             <div class="flex items-baseline gap-1">
-                                <span id="hud-speed" class="font-hud font-extrabold text-4xl text-white tracking-tight leading-none drop-shadow-[0_0_10px_rgba(0,240,255,0.4)]">20</span>
-                                <span class="text-xs font-extrabold text-[#00F0FF]">KM/H</span>
+                                <span id="hud-speed" class="font-extrabold text-3xl text-white tracking-tight leading-none">0</span>
+                                <span class="text-xs font-extrabold text-brand-orange">KM/H</span>
                             </div>
-                            <span class="text-[10px] font-bold text-[#B8FF00] tracking-widest uppercase block mt-0.5">⚡ SPEED</span>
+                            <span id="hud-speed-source" class="text-[10px] font-bold text-slate-400 tracking-wider uppercase block mt-1">GPS SPEED</span>
                         </div>
 
-                        <!-- Tengah: Tombol Besar Electric Push-To-Talk (PTT) -->
-                        <button id="ptt-button"
-                                onmousedown="startTalking()"
-                                onmouseup="stopTalking()"
-                                onmouseleave="stopTalking()"
-                                ontouchstart="startTalking(event)"
-                                ontouchend="stopTalking(event)"
-                                class="relative w-16 h-16 rounded-full bg-gradient-to-b from-white to-cyan-100 text-[#050811] border-2 border-[#00F0FF] flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.5)] active:scale-90 transition select-none">
-                            <i data-lucide="mic" class="w-7 h-7 stroke-[2.3]"></i>
-                        </button>
+                        <!-- Tengah: Status Audio Intercom Otomatis (Bluetooth Helm / Speaker HP) -->
+                        <div id="intercom-live-pill" class="flex flex-col items-center justify-center px-3 py-1.5 rounded-2xl bg-[#1E2430]/90 border border-brand-border/80 text-center">
+                            <div class="flex items-center gap-1.5">
+                                <span id="intercom-live-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                                <span id="intercom-live-title" class="text-[11px] font-extrabold text-slate-300 tracking-wide">AUDIO STANDBY</span>
+                            </div>
+                            <span id="intercom-live-sub" class="text-[9px] text-slate-400 mt-0.5">Bluetooth / Speaker HP</span>
+                        </div>
 
-                        <!-- Kanan: Tombol Darurat SOS Merah Neon -->
+                        <!-- Kanan: Tombol Darurat SOS Merah -->
                         <div class="min-w-[88px] flex justify-end">
-                            <button onclick="triggerSosAlert()" class="w-14 h-14 rounded-full bg-gradient-to-br from-rose-500 to-red-600 hover:from-rose-400 hover:to-red-500 border border-rose-300/50 text-white flex flex-col items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.55)] active:scale-90 transition">
+                            <button onclick="triggerSosAlert()" class="w-14 h-14 rounded-full bg-[#EF4444] hover:bg-red-500 text-white flex flex-col items-center justify-center shadow-lg shadow-red-600/30 active:scale-90 transition">
                                 <i data-lucide="alert-circle" class="w-4 h-4 mb-0.5"></i>
                                 <span class="text-[11px] font-extrabold tracking-wider leading-none">SOS</span>
                             </button>
@@ -557,122 +502,92 @@
             </section>
 
             <!-- ==================== VIEW 3: GARASI (MANAJEMEN MOTOR) ==================== -->
-            <section id="view-garasi" class="hidden space-y-4">
-                <div class="flex items-center justify-between">
+            <section id="view-garasi" class="hidden w-full space-y-4">
+                <div class="flex items-center justify-between gap-2">
                     <div>
                         <h2 class="font-extrabold text-lg text-white">Garasi Rider</h2>
-                        <p class="text-xs text-cyan-200/70">Pilih motor yang digunakan untuk telemetry & profil konvoi</p>
+                        <p class="text-xs text-slate-400">Pilih motor yang digunakan untuk telemetry & profil konvoi</p>
                     </div>
-                    <button onclick="openAddBikeModal()" class="px-3 py-2 rounded-xl electric-glow-btn text-slate-950 text-xs font-extrabold flex items-center gap-1 active:scale-95 transition">
-                        <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                    <button onclick="openAddBikeModal()" class="px-3.5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold flex items-center gap-1.5 shrink-0 active:scale-95 transition">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>Tambah</span>
                     </button>
                 </div>
 
                 <!-- Daftar Motor di Garasi -->
-                <div id="garage-list" class="space-y-3">
-                    <!-- Motor 1 (Aktif) -->
-                    <div onclick="selectBike(0)" class="bike-card electric-card border-2 border-[#00F0FF] rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer shadow-[0_0_20px_rgba(0,240,255,0.2)] transition">
-                        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&q=80" 
-                             onerror="this.src='https://placehold.co/150x120/0B1120/00F0FF?text=FOX-R'"
-                             class="w-20 h-20 rounded-xl object-cover shrink-0 border border-cyan-500/30">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2 py-0.5 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40 text-[10px] font-extrabold">DIGUNAKAN</span>
-                                <span class="text-xs font-mono text-[#B8FF00]">W2118NFO</span>
-                            </div>
-                            <h3 class="font-extrabold text-sm text-white mt-1 truncate">Polytron Fox-R "Bumblebee"</h3>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Motor Listrik • 3000W • ODO 1.248 KM</p>
-                        </div>
-                    </div>
-
-                    <!-- Motor 2 -->
-                    <div onclick="selectBike(1)" class="bike-card electric-card rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer hover:border-cyan-400/50 transition">
-                        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=300&q=80" 
-                             onerror="this.src='https://placehold.co/150x120/0B1120/FFFFFF?text=CB150X'"
-                             class="w-20 h-20 rounded-xl object-cover shrink-0 border border-cyan-500/20">
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">CADANGAN</span>
-                                <span class="text-xs font-mono text-slate-400">L4590XY</span>
-                            </div>
-                            <h3 class="font-extrabold text-sm text-white mt-1 truncate">Honda CB150X Adventure</h3>
-                            <p class="text-[11px] text-slate-400 mt-0.5">Adventure / Trail • Tangki 12L • ODO 14.820 KM</p>
-                        </div>
-                    </div>
-                </div>
+                <div id="garage-list" class="w-full space-y-3"></div>
             </section>
 
             <!-- ==================== VIEW 4: SETELAN (SETTINGS) ==================== -->
-            <section id="view-setelan" class="hidden space-y-4">
+            <section id="view-setelan" class="hidden w-full space-y-4">
                 <div>
                     <h2 class="font-extrabold text-lg text-white">Setelan Audio & Mesh</h2>
-                    <p class="text-xs text-cyan-200/70">Konfigurasi profil rider, intercom helm & protokol koneksi offline</p>
+                    <p class="text-xs text-slate-400">Konfigurasi profil rider, intercom helm & protokol koneksi offline</p>
                 </div>
 
                 <!-- Kartu Akses Cepat Edit Profil -->
-                <div onclick="openEditProfileModal()" class="electric-card hover:border-[#00F0FF]/60 rounded-2xl p-3.5 flex items-center justify-between cursor-pointer active:scale-[0.99] transition">
-                    <div class="flex items-center gap-3">
+                <div onclick="openEditProfileModal()" class="w-full bg-brand-cardBg border border-brand-border/80 hover:border-brand-orange/60 rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition">
+                    <div class="flex items-center gap-3 min-w-0">
                         <img id="settings-avatar-img" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=150&q=80" 
-                             onerror="this.src='https://placehold.co/100x100/111A2E/00F0FF?text=RDR'" 
-                             class="w-11 h-11 rounded-full object-cover border-2 border-[#00F0FF] shadow-[0_0_12px_rgba(0,240,255,0.4)]">
-                        <div>
-                            <p id="settings-display-name" class="text-sm font-extrabold text-white">Bro026</p>
-                            <p id="settings-bio-text" class="text-[11px] text-cyan-200/70">Polytron Electric Riders • Jawa Timur</p>
+                             onerror="this.src='https://placehold.co/100x100/1E2430/FF6B00?text=RDR'" 
+                             class="w-11 h-11 rounded-full object-cover border-2 border-brand-orange shrink-0">
+                        <div class="min-w-0">
+                            <p id="settings-display-name" class="text-sm font-extrabold text-white truncate">Bro026</p>
+                            <p id="settings-bio-text" class="text-[11px] text-slate-400 truncate">Polytron Electric Riders • Jawa Timur</p>
                         </div>
                     </div>
-                    <span class="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-[#00F0FF]/50 text-xs font-bold text-[#00F0FF]">Edit Profil</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-brand-surface border border-brand-border text-xs font-bold text-brand-orange shrink-0">Edit Profil</span>
                 </div>
 
-                <div class="electric-card rounded-2xl divide-y divide-cyan-500/20">
-                    <div class="p-3.5 flex items-center justify-between">
-                        <div>
+                <div class="w-full bg-brand-cardBg border border-brand-border/80 rounded-2xl divide-y divide-brand-border/60">
+                    <div class="p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
                             <p class="text-sm font-bold text-white">Audio Intercom Bluetooth Helm</p>
                             <p class="text-[11px] text-slate-400">Cardo / Sena / TWS Mic Routing</p>
                         </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-[#00FFA3]/15 text-[#00FFA3] border border-[#00FFA3]/40 text-xs font-bold">Aktif</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold shrink-0">Aktif</span>
                     </div>
 
-                    <div class="p-3.5 flex items-center justify-between">
-                        <div>
+                    <div class="p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
                             <p class="text-sm font-bold text-white">Auto-Switch Offline Mesh</p>
                             <p class="text-[11px] text-slate-400">Otomatis beralih ke P2P saat sinyal seluler hilang</p>
                         </div>
-                        <input type="checkbox" checked class="w-5 h-5 accent-[#00F0FF] rounded">
+                        <input type="checkbox" checked class="w-5 h-5 accent-brand-orange rounded shrink-0">
                     </div>
 
-                    <div class="p-3.5 flex items-center justify-between">
-                        <div>
+                    <div class="p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
                             <p class="text-sm font-bold text-white">Roger Beep (Nada Akhir Bicara)</p>
                             <p class="text-[11px] text-slate-400">Bunyi bip khas walkie-talkie saat melepas PTT</p>
                         </div>
-                        <input type="checkbox" id="toggle-roger-beep" checked class="w-5 h-5 accent-[#00F0FF] rounded">
+                        <input type="checkbox" id="toggle-roger-beep" checked class="w-5 h-5 accent-brand-orange rounded shrink-0">
                     </div>
 
-                    <div class="p-3.5 flex items-center justify-between">
-                        <div>
+                    <div class="p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
                             <p class="text-sm font-bold text-white">Noise Suppression Angin</p>
                             <p class="text-[11px] text-slate-400">Redam suara angin helm di atas 60 km/jam</p>
                         </div>
-                        <input type="checkbox" checked class="w-5 h-5 accent-[#00F0FF] rounded">
+                        <input type="checkbox" checked class="w-5 h-5 accent-brand-orange rounded shrink-0">
                     </div>
                 </div>
             </section>
 
         </main>
 
-        <!-- BOTTOM NAVIGATION BAR (4 TABS FUTURISTIK) -->
-        <nav class="fixed bottom-0 w-full max-w-md z-30 bg-[#050811]/95 backdrop-blur-xl border-t border-cyan-500/30 px-2 py-2 grid grid-cols-4 gap-1 shadow-[0_-10px_30px_rgba(0,0,0,0.7)]">
+        <!-- BOTTOM NAVIGATION BAR (4 TABS) -->
+        <nav class="fixed bottom-0 w-full max-w-md z-30 bg-[#10131A]/95 backdrop-blur-lg border-t border-brand-border/80 px-2 py-2 grid grid-cols-4 gap-1">
             <!-- Tab 1: KONVOI -->
-            <button onclick="switchMainTab('konvoi')" id="nav-konvoi" class="flex flex-col items-center justify-center py-1 rounded-xl text-[#00F0FF] transition">
-                <div id="nav-pill-konvoi" class="px-3.5 py-1 rounded-full bg-[#00F0FF]/20 border border-[#00F0FF]/40 shadow-[0_0_12px_rgba(0,240,255,0.3)] mb-0.5 transition">
+            <button onclick="switchMainTab('konvoi')" id="nav-konvoi" class="flex flex-col items-center justify-center py-1 rounded-xl text-brand-orange transition">
+                <div id="nav-pill-konvoi" class="px-3.5 py-1 rounded-full bg-brand-orange/20 mb-0.5 transition">
                     <i data-lucide="bike" class="w-5 h-5"></i>
                 </div>
                 <span class="text-[10px] font-extrabold tracking-wider">KONVOI</span>
             </button>
 
             <!-- Tab 2: KOKPIT -->
-            <button onclick="switchMainTab('kokpit')" id="nav-kokpit" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-cyan-300 transition">
+            <button onclick="switchMainTab('kokpit')" id="nav-kokpit" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-white transition">
                 <div id="nav-pill-kokpit" class="px-3.5 py-1 rounded-full mb-0.5 transition">
                     <i data-lucide="gauge" class="w-5 h-5"></i>
                 </div>
@@ -680,7 +595,7 @@
             </button>
 
             <!-- Tab 3: GARASI -->
-            <button onclick="switchMainTab('garasi')" id="nav-garasi" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-cyan-300 transition">
+            <button onclick="switchMainTab('garasi')" id="nav-garasi" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-white transition">
                 <div id="nav-pill-garasi" class="px-3.5 py-1 rounded-full mb-0.5 transition">
                     <i data-lucide="warehouse" class="w-5 h-5"></i>
                 </div>
@@ -688,7 +603,7 @@
             </button>
 
             <!-- Tab 4: SETELAN -->
-            <button onclick="switchMainTab('setelan')" id="nav-setelan" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-cyan-300 transition">
+            <button onclick="switchMainTab('setelan')" id="nav-setelan" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 hover:text-white transition">
                 <div id="nav-pill-setelan" class="px-3.5 py-1 rounded-full mb-0.5 transition">
                     <i data-lucide="disc" class="w-5 h-5"></i>
                 </div>
@@ -698,31 +613,31 @@
 
         <!-- TOAST NOTIFICATION -->
         <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
-            <div class="bg-[#080E1C]/95 backdrop-blur-xl border border-[#00F0FF]/70 text-white px-4 py-3 rounded-2xl shadow-[0_0_25px_rgba(0,240,255,0.3)] flex items-center gap-3">
-                <i data-lucide="zap" class="w-5 h-5 text-[#B8FF00] shrink-0"></i>
-                <p id="toast-message" class="text-xs font-bold leading-snug">Notifikasi sistem</p>
+            <div class="bg-[#1E2430]/95 backdrop-blur-md border border-brand-orange/60 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+                <i data-lucide="radio" class="w-5 h-5 text-brand-orange shrink-0"></i>
+                <p id="toast-message" class="text-xs font-semibold leading-snug">Notifikasi sistem</p>
             </div>
         </div>
 
         <!-- MODAL LAPOR BUG / MASUKAN -->
-        <div id="report-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
-            <div class="electric-card rounded-2xl w-full max-w-sm p-4 space-y-3">
+        <div id="report-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl w-full max-w-sm p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="font-extrabold text-base text-white">Kirim Report Bug / Masukan</h3>
                     <button onclick="closeReportModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
                 </div>
-                <p class="text-xs text-slate-300">Nemu kendala koneksi mesh atau GPS saat riding? Laporkan langsung ke tim BROMOCOM.</p>
-                <textarea id="report-text" rows="3" placeholder="Tulis detail kendala atau masukan Anda..." class="w-full p-3 rounded-xl bg-[#060A14] border border-cyan-500/35 text-xs text-white focus:border-[#00F0FF] outline-none"></textarea>
-                <button onclick="submitReport()" class="w-full py-3 rounded-xl electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider">KIRIM LAPORAN</button>
+                <p class="text-xs text-slate-400">Nemu kendala koneksi mesh atau GPS saat riding? Laporkan langsung ke tim BROMOCOM.</p>
+                <textarea id="report-text" rows="3" placeholder="Tulis detail kendala atau masukan Anda..." class="w-full p-3 rounded-xl bg-brand-surface border border-brand-border text-xs text-white focus:border-brand-orange outline-none"></textarea>
+                <button onclick="submitReport()" class="w-full py-3 rounded-xl bg-brand-orange text-white font-extrabold text-xs tracking-wider">KIRIM LAPORAN</button>
             </div>
         </div>
 
         <!-- MODAL EDIT PROFIL RIDER & KENDARAAN -->
-        <div id="edit-profile-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-            <div class="electric-card rounded-2xl w-full max-w-sm p-4 space-y-3.5 max-h-[90vh] overflow-y-auto no-scrollbar">
-                <div class="flex items-center justify-between border-b border-cyan-500/25 pb-2.5">
+        <div id="edit-profile-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl w-full max-w-sm p-4 space-y-3.5 max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl">
+                <div class="flex items-center justify-between border-b border-brand-border/60 pb-2.5">
                     <div class="flex items-center gap-2">
-                        <i data-lucide="user-pen" class="w-4 h-4 text-[#00F0FF]"></i>
+                        <i data-lucide="user-pen" class="w-4 h-4 text-brand-orange"></i>
                         <h3 class="font-extrabold text-base text-white">Edit Profil & Kendaraan</h3>
                     </div>
                     <button onclick="closeEditProfileModal()" class="text-slate-400 hover:text-white p-1">
@@ -734,27 +649,27 @@
                 <div class="flex flex-col items-center space-y-2.5 pt-1">
                     <div class="relative">
                         <img id="edit-avatar-preview" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=150&q=80" 
-                             onerror="this.src='https://placehold.co/100x100/111A2E/00F0FF?text=RDR'" 
-                             class="w-20 h-20 rounded-full object-cover border-2 border-[#00F0FF] shadow-[0_0_18px_rgba(0,240,255,0.45)]">
-                        <label for="avatar-file-input" class="absolute bottom-0 right-0 w-7 h-7 rounded-full electric-glow-btn text-slate-950 flex items-center justify-center cursor-pointer border-2 border-brand-cardBg active:scale-90 transition" title="Unggah Foto dari Galeri">
+                             onerror="this.src='https://placehold.co/100x100/1E2430/FF6B00?text=RDR'" 
+                             class="w-20 h-20 rounded-full object-cover border-2 border-brand-orange shadow-lg">
+                        <label for="avatar-file-input" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-brand-orange text-white flex items-center justify-center cursor-pointer border-2 border-brand-cardBg shadow active:scale-90 transition" title="Unggah Foto dari Galeri">
                             <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                         </label>
                         <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
                     </div>
-                    <p class="text-[10px] text-cyan-200/70">Pilih preset avatar rider atau unggah foto sendiri</p>
+                    <p class="text-[10px] text-slate-400">Pilih preset avatar rider atau unggah foto sendiri</p>
 
                     <!-- Preset Pilihan Foto Avatar -->
                     <div class="flex items-center justify-center gap-2">
-                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-500/30 hover:border-[#00F0FF] focus:border-[#00F0FF] transition">
+                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-border hover:border-brand-orange focus:border-brand-orange transition">
                             <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
                         </button>
-                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-500/30 hover:border-[#00F0FF] focus:border-[#00F0FF] transition">
+                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-border hover:border-brand-orange focus:border-brand-orange transition">
                             <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
                         </button>
-                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-500/30 hover:border-[#00F0FF] focus:border-[#00F0FF] transition">
+                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-border hover:border-brand-orange focus:border-brand-orange transition">
                             <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
                         </button>
-                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-500/30 hover:border-[#00F0FF] focus:border-[#00F0FF] transition">
+                        <button type="button" onclick="selectPresetAvatar('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80')" class="w-10 h-10 rounded-full overflow-hidden border-2 border-brand-border hover:border-brand-orange focus:border-brand-orange transition">
                             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover">
                         </button>
                     </div>
@@ -763,13 +678,13 @@
                 <!-- Form Input Profil -->
                 <div class="space-y-2.5">
                     <div>
-                        <label class="text-[11px] font-semibold text-cyan-200/80">Callsign / Nama Panggilan Radio</label>
-                        <input id="edit-profile-name" type="text" maxlength="20" value="Bro026" placeholder="Contoh: Bro026 / Raka_RC" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#060A14] border border-cyan-500/35 text-sm font-bold text-white focus:border-[#00F0FF] outline-none">
+                        <label class="text-[11px] font-semibold text-slate-400">Callsign / Nama Panggilan Radio</label>
+                        <input id="edit-profile-name" type="text" maxlength="20" value="Bro026" placeholder="Contoh: Bro026 / Raka_RC" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-brand-surface border border-brand-border text-sm font-bold text-white focus:border-brand-orange outline-none">
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-semibold text-cyan-200/80">Role Default di Rombongan</label>
-                        <select id="edit-profile-role" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#060A14] border border-cyan-500/35 text-xs font-bold text-white focus:border-[#00F0FF] outline-none">
+                        <label class="text-[11px] font-semibold text-slate-400">Role Default di Rombongan</label>
+                        <select id="edit-profile-role" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-brand-surface border border-brand-border text-xs font-bold text-white focus:border-brand-orange outline-none">
                             <option value="RIDER">RIDER (Anggota Konvoi)</option>
                             <option value="ROAD CAPTAIN">ROAD CAPTAIN (Pemimpin Depan)</option>
                             <option value="SWEEPER">SWEEPER (Pengawal Belakang)</option>
@@ -778,43 +693,42 @@
                     </div>
 
                     <div>
-                        <label class="text-[11px] font-semibold text-cyan-200/80">Komunitas / Klub & Kota</label>
-                        <input id="edit-profile-bio" type="text" maxlength="45" value="Polytron Electric Riders • Jawa Timur" placeholder="Contoh: Sunmori Nusantara • Bandung" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-[#060A14] border border-cyan-500/35 text-xs text-white focus:border-[#00F0FF] outline-none">
+                        <label class="text-[11px] font-semibold text-slate-400">Komunitas / Klub & Kota</label>
+                        <input id="edit-profile-bio" type="text" maxlength="45" value="Polytron Electric Riders • Jawa Timur" placeholder="Contoh: Sunmori Nusantara • Bandung" class="w-full mt-1 px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border text-xs text-white focus:border-brand-orange outline-none">
                     </div>
 
                     <!-- Bagian Edit Kendaraan Utama -->
-                    <div class="pt-2 border-t border-cyan-500/25 space-y-2.5">
+                    <div class="pt-2 border-t border-brand-border/60 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-extrabold text-[#B8FF00] uppercase tracking-wider flex items-center gap-1.5">
-                                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            <span class="text-[11px] font-extrabold text-brand-orange uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="bike" class="w-3.5 h-3.5"></i>
                                 <span>Kendaraan Utama</span>
                             </span>
-                            <label for="vehicle-file-input" class="px-2.5 py-1 rounded-lg bg-cyan-950/70 hover:bg-cyan-500/20 border border-cyan-500/40 text-[10px] font-bold text-cyan-200 hover:text-white cursor-pointer flex items-center gap-1 transition">
+                            <label for="vehicle-file-input" class="px-2.5 py-1 rounded-lg bg-brand-surface hover:bg-brand-orange/20 border border-brand-border text-[10px] font-bold text-slate-300 hover:text-brand-orange cursor-pointer flex items-center gap-1 transition">
                                 <i data-lucide="image-plus" class="w-3 h-3"></i>
                                 <span>Ganti Foto Motor</span>
                             </label>
                             <input id="vehicle-file-input" type="file" accept="image/*" class="hidden" onchange="handleVehicleUpload(event)">
                         </div>
 
-                        <!-- Preview Foto Kendaraan & Preset -->
-                        <div class="flex items-center gap-2.5 bg-[#060A14]/90 p-2 rounded-xl border border-cyan-500/25">
+                        <div class="flex items-center gap-2.5 bg-brand-darkBg/70 p-2 rounded-xl border border-brand-border/60">
                             <img id="edit-vehicle-preview" src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&q=80" 
-                                 onerror="this.src='https://placehold.co/150x120/0B1120/00F0FF?text=MOTOR'" 
-                                 class="w-16 h-12 rounded-lg object-cover border border-cyan-500/35 shrink-0">
+                                 onerror="this.src='https://placehold.co/150x120/151922/FF6B00?text=MOTOR'" 
+                                 class="w-16 h-12 rounded-lg object-cover border border-brand-border shrink-0">
                             <div class="flex-1 min-w-0">
                                 <p class="text-[10px] text-slate-400 mb-1">Preset Foto Cepat:</p>
                                 <div class="flex items-center gap-1.5">
-                                    <button type="button" onclick="selectPresetVehicle('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&q=80')" class="px-2 py-1 rounded bg-[#111A2E] hover:border-[#00F0FF] border border-cyan-500/30 text-[9px] font-bold text-cyan-200 transition">Matic / EV</button>
-                                    <button type="button" onclick="selectPresetVehicle('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=300&q=80')" class="px-2 py-1 rounded bg-[#111A2E] hover:border-[#00F0FF] border border-cyan-500/30 text-[9px] font-bold text-cyan-200 transition">Adventure</button>
-                                    <button type="button" onclick="selectPresetVehicle('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=300&q=80')" class="px-2 py-1 rounded bg-[#111A2E] hover:border-[#00F0FF] border border-cyan-500/30 text-[9px] font-bold text-cyan-200 transition">Sport / Naked</button>
+                                    <button type="button" onclick="selectPresetVehicle('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&q=80')" class="px-2 py-1 rounded bg-brand-surface hover:border-brand-orange border border-brand-border text-[9px] font-bold text-slate-300 transition">Matic / EV</button>
+                                    <button type="button" onclick="selectPresetVehicle('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=300&q=80')" class="px-2 py-1 rounded bg-brand-surface hover:border-brand-orange border border-brand-border text-[9px] font-bold text-slate-300 transition">Adventure</button>
+                                    <button type="button" onclick="selectPresetVehicle('https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=300&q=80')" class="px-2 py-1 rounded bg-brand-surface hover:border-brand-orange border border-brand-border text-[9px] font-bold text-slate-300 transition">Sport / Naked</button>
                                 </div>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="text-[11px] font-semibold text-cyan-200/80">Jenis Kendaraan</label>
-                                <select id="edit-vehicle-type" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#060A14] border border-cyan-500/35 text-xs font-bold text-white focus:border-[#00F0FF] outline-none">
+                                <label class="text-[11px] font-semibold text-slate-400">Jenis Kendaraan</label>
+                                <select id="edit-vehicle-type" class="w-full mt-1 px-3 py-2 rounded-xl bg-brand-surface border border-brand-border text-xs font-bold text-white focus:border-brand-orange outline-none">
                                     <option value="Motor Listrik">Motor Listrik (EV)</option>
                                     <option value="Matic / Maxi">Matic / Maxi</option>
                                     <option value="Sport / Naked">Sport / Naked</option>
@@ -824,46 +738,91 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="text-[11px] font-semibold text-cyan-200/80">Plat Nomor</label>
-                                <input id="edit-vehicle-plate" type="text" maxlength="14" value="W2118NFO" placeholder="Contoh: B 1234 XYZ" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#060A14] border border-cyan-500/35 text-xs font-mono font-bold uppercase text-[#B8FF00] focus:border-[#00F0FF] outline-none">
+                                <label class="text-[11px] font-semibold text-slate-400">Plat Nomor</label>
+                                <input id="edit-vehicle-plate" type="text" maxlength="14" value="W2118NFO" placeholder="Contoh: B 1234 XYZ" class="w-full mt-1 px-3 py-2 rounded-xl bg-brand-surface border border-brand-border text-xs font-mono font-bold uppercase text-amber-400 focus:border-brand-orange outline-none">
                             </div>
                         </div>
 
                         <div>
-                            <label class="text-[11px] font-semibold text-cyan-200/80">Nama / Tipe Kendaraan</label>
-                            <input id="edit-vehicle-name" type="text" maxlength="32" value='Polytron Fox-R "Bumblebee"' placeholder='Contoh: Yamaha NMAX Turbo / Fox-R' class="w-full mt-1 px-3.5 py-2 rounded-xl bg-[#060A14] border border-cyan-500/35 text-xs font-bold text-white focus:border-[#00F0FF] outline-none">
+                            <label class="text-[11px] font-semibold text-slate-400">Nama / Tipe Kendaraan</label>
+                            <input id="edit-vehicle-name" type="text" maxlength="32" value='Polytron Fox-R "Bumblebee"' placeholder='Contoh: Yamaha NMAX Turbo / Fox-R' class="w-full mt-1 px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border text-xs font-bold text-white focus:border-brand-orange outline-none">
                         </div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button onclick="closeEditProfileModal()" class="py-3 rounded-xl bg-[#0E1729] border border-cyan-500/30 text-slate-300 font-bold text-xs hover:text-white transition">BATAL</button>
-                    <button onclick="saveProfileChanges()" class="py-3 rounded-xl electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider transition">SIMPAN PROFIL</button>
+                    <button onclick="closeEditProfileModal()" class="py-3 rounded-xl bg-brand-surface text-slate-300 font-bold text-xs hover:text-white transition">BATAL</button>
+                    <button onclick="saveProfileChanges()" class="py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-extrabold text-xs tracking-wider shadow-lg shadow-brand-orange/25 transition">SIMPAN PROFIL</button>
                 </div>
             </div>
         </div>
 
         <!-- MODAL PERMINTAAN IZIN AKSES LOKASI GPS REAL-TIME -->
-        <div id="gps-permission-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
-            <div class="electric-card rounded-2xl w-full max-w-sm p-5 space-y-4 text-center relative overflow-hidden">
-                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#00F0FF]/20 to-[#2979FF]/20 border border-[#00F0FF]/50 flex items-center justify-center shadow-[0_0_25px_rgba(0,240,255,0.3)]">
-                    <i data-lucide="map-pin" class="w-8 h-8 text-[#00F0FF] animate-bounce"></i>
+        <div id="gps-permission-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl w-full max-w-sm p-5 space-y-4 text-center shadow-2xl">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-orange/15 border border-brand-orange/40 flex items-center justify-center">
+                    <i data-lucide="map-pin" class="w-7 h-7 text-brand-orange"></i>
                 </div>
                 <div class="space-y-1.5">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold volt-badge tracking-wider">REAL-TIME GPS TELEMETRY</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-brand-orange/15 text-brand-orange border border-brand-orange/30 tracking-wider">REAL-TIME GPS TELEMETRY</span>
                     <h3 class="font-extrabold text-lg text-white">Izinkan Akses Lokasi Anda</h3>
-                    <p class="text-xs text-slate-300 leading-relaxed">
+                    <p class="text-xs text-slate-400 leading-relaxed">
                         BROMOCOM membutuhkan izin GPS perangkat untuk menampilkan posisi Anda secara real-time di peta Kokpit, menghitung kecepatan, dan membagikan titik koordinat ke rombongan konvoi.
                     </p>
                 </div>
                 <div id="gps-permission-status" class="hidden text-[11px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl p-2.5"></div>
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button onclick="dismissGpsPermissionModal()" class="py-3 rounded-xl bg-[#0E1729] border border-cyan-500/30 text-slate-300 font-bold text-xs hover:text-white transition">
+                    <button onclick="dismissGpsPermissionModal()" class="py-3 rounded-xl bg-brand-surface text-slate-300 font-bold text-xs hover:text-white transition">
                         NANTI SAJA
                     </button>
-                    <button onclick="requestRealtimeLocationPermission()" class="py-3 rounded-xl electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="navigation" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                    <button onclick="requestRealtimeLocationPermission()" class="py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-extrabold text-xs tracking-wider flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                         <span>IZINKAN GPS</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL SHARE ROOM KONVOI -->
+        <div id="share-room-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-brand-border/60 pb-2.5">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-brand-orange/20 border border-brand-orange/40 flex items-center justify-center text-brand-orange">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-sm text-white">Bagikan Room Konvoi</h3>
+                            <p id="share-room-subtitle" class="text-[10px] text-slate-400 truncate max-w-[200px]">Room Konvoi BROMOCOM</p>
+                        </div>
+                    </div>
+                    <button onclick="closeShareRoomModal()" class="text-slate-400 hover:text-white p-1">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Kotak PIN Besar -->
+                <div class="bg-brand-darkBg border border-brand-orange/40 rounded-2xl p-4 text-center space-y-1">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">4-DIGIT PIN KONVOI</span>
+                    <div id="share-pin-display" class="text-3xl font-mono font-extrabold tracking-[0.35em] text-brand-orange pl-2">8492</div>
+                    <p class="text-[10px] text-slate-400">Masukkan PIN ini di tab <span class="text-white font-semibold">GABUNG PIN</span> pada aplikasi BROMOCOM</p>
+                </div>
+
+                <!-- Preview Teks Undangan -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-semibold text-slate-400">Pesan & Tautan Undangan Rider</label>
+                    <textarea id="share-invite-text" rows="3" readonly class="w-full p-3 rounded-xl bg-brand-surface border border-brand-border text-[11px] text-slate-200 leading-relaxed outline-none resize-none"></textarea>
+                </div>
+
+                <!-- Tombol Aksi Salin & Share -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyRoomInvite()" class="py-3 px-3 rounded-xl bg-brand-surface hover:bg-brand-border/80 border border-brand-border text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-orange"></i>
+                        <span>SALIN UNDANGAN</span>
+                    </button>
+                    <button onclick="nativeShareRoom()" class="py-3 px-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-brand-orange/25 active:scale-95 transition">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>BAGIKAN KE RIDER</span>
                     </button>
                 </div>
             </div>
@@ -872,21 +831,21 @@
     </div>
 
     <script>
-        // Inisialisasi ikon Lucide
         lucide.createIcons();
 
         // ==================== STATE APLIKASI ====================
         const state = {
             isOnline: true,
-            isConvoyMode: true,
+            isConvoyMode: false,
+            hasJoinedRoom: false,
             activeTab: 'konvoi',
             activeSubTab: 'konvoi',
-            convoyPin: '2026',
-            convoyTitle: 'Touring Pantura Squad',
-            isSimulatingSpeed: true,
-            currentSpeed: 20,
-            isTalking: false,
-            voxEnabled: false,
+            convoyPin: '',
+            convoyTitle: '',
+            roomMembers: [],
+            isSimulatingSpeed: false,
+            currentSpeed: 0,
+            lastGpsFix: null,
             activeBikeIndex: 0,
             gpsPermissionGranted: false,
             gpsWatchId: null,
@@ -902,83 +861,85 @@
                     type: 'Motor Listrik',
                     name: 'Polytron Fox-R "Bumblebee"',
                     plate: 'W2118NFO',
-                    spec: 'Motor Listrik • 3000W • ODO 1.248 KM',
-                    odo: 'ODO 1.248 KM',
+                    spec: 'Motor Listrik • 3000W • ODO 0 KM',
+                    odo: 'ODO 0 KM',
                     img: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=300&q=80'
                 },
                 {
                     type: 'Adventure / Trail',
                     name: 'Honda CB150X Adventure',
-                    plate: 'L4590XY',
-                    spec: 'Adventure / Trail • Tangki 12L • ODO 14.820 KM',
-                    odo: 'ODO 14.820 KM',
+                    plate: 'L 4592 BMR',
+                    spec: 'Adventure / Trail • 150cc • ODO 12.430 KM',
+                    odo: 'ODO 12.430 KM',
                     img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=300&q=80'
                 }
             ]
         };
 
-        // ==================== TOAST NOTIFICATION ====================
-        let toastTimeout;
+        // ==================== NOTIFIKASI TOAST & NAVIGASI UTAMA ====================
+        let toastTimeout = null;
         function showToast(msg) {
             const box = document.getElementById('toast-box');
-            const text = document.getElementById('toast-message');
-            if (!box || !text) return;
-            text.textContent = msg;
+            const msgEl = document.getElementById('toast-message');
+            if (!box || !msgEl) return;
+            msgEl.textContent = msg;
             box.classList.remove('opacity-0', '-translate-y-2');
             box.classList.add('opacity-100', 'translate-y-0');
-
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
-                box.classList.add('opacity-0', '-translate-y-2');
                 box.classList.remove('opacity-100', 'translate-y-0');
-            }, 3000);
+                box.classList.add('opacity-0', '-translate-y-2');
+            }, 3200);
         }
 
-        // ==================== NAVIGASI UTAMA & SUB-TAB ====================
-        function switchMainTab(tab) {
-            state.activeTab = tab;
+        function switchMainTab(tabName) {
+            state.activeTab = tabName;
             const views = ['konvoi', 'kokpit', 'garasi', 'setelan'];
+            const header = document.getElementById('main-header');
+            const mainContent = document.getElementById('main-content');
+
             views.forEach(v => {
                 const viewEl = document.getElementById(`view-${v}`);
                 const navBtn = document.getElementById(`nav-${v}`);
                 const navPill = document.getElementById(`nav-pill-${v}`);
                 if (!viewEl || !navBtn || !navPill) return;
 
-                if (v === tab) {
+                if (v === tabName) {
                     viewEl.classList.remove('hidden');
                     navBtn.classList.remove('text-slate-400');
-                    navBtn.classList.add('text-[#00F0FF]');
-                    navPill.classList.add('bg-[#00F0FF]/20', 'border', 'border-[#00F0FF]/40', 'shadow-[0_0_12px_rgba(0,240,255,0.3)]');
+                    navBtn.classList.add('text-brand-orange');
+                    navPill.classList.add('bg-brand-orange/20');
                 } else {
                     viewEl.classList.add('hidden');
+                    navBtn.classList.remove('text-brand-orange');
                     navBtn.classList.add('text-slate-400');
-                    navBtn.classList.remove('text-[#00F0FF]');
-                    navPill.classList.remove('bg-[#00F0FF]/20', 'border', 'border-[#00F0FF]/40', 'shadow-[0_0_12px_rgba(0,240,255,0.3)]');
+                    navPill.classList.remove('bg-brand-orange/20');
                 }
             });
 
-            const mainHeader = document.getElementById('main-header');
-            if (tab === 'kokpit') {
-                if (mainHeader) mainHeader.classList.add('hidden');
+            if (tabName === 'kokpit') {
+                if (header) header.classList.add('hidden');
+                if (mainContent) mainContent.classList.add('overflow-hidden');
                 initRealtimeMap();
-                if (!state.gpsPermissionGranted) {
-                    openGpsPermissionModal();
-                } else {
-                    startLiveGpsTracking();
-                }
+                updateIntercomAudioStatus();
                 setTimeout(() => {
-                    if (mapEngine === 'leaflet' && riderMap) {
-                        riderMap.invalidateSize();
-                    } else if (mapEngine === 'google' && gMap && userLatLng) {
+                    if (mapEngine === 'google' && gMap) {
                         google.maps.event.trigger(gMap, 'resize');
                         gMap.setCenter({ lat: userLatLng[0], lng: userLatLng[1] });
+                    } else if (riderMap) {
+                        riderMap.invalidateSize();
+                    }
+                    if (!state.gpsPermissionGranted) {
+                        openGpsPermissionModal();
                     }
                 }, 150);
             } else {
-                if (mainHeader) mainHeader.classList.remove('hidden');
+                if (header) header.classList.remove('hidden');
+                if (mainContent) mainContent.classList.remove('overflow-hidden');
             }
         }
 
+        // ==================== SUB-TABS (KONVOI / RIWAYAT / OFFLINE) ====================
         function switchSubTab(sub) {
             state.activeSubTab = sub;
             const subs = ['konvoi', 'riwayat', 'offline'];
@@ -989,11 +950,11 @@
 
                 if (s === sub) {
                     content.classList.remove('hidden');
-                    btn.classList.add('electric-glow-btn', 'text-slate-950', 'font-extrabold');
+                    btn.classList.add('bg-brand-orange', 'text-white', 'shadow-md', 'font-extrabold');
                     btn.classList.remove('text-slate-400', 'font-bold');
                 } else {
                     content.classList.add('hidden');
-                    btn.classList.remove('electric-glow-btn', 'text-slate-950', 'font-extrabold');
+                    btn.classList.remove('bg-brand-orange', 'text-white', 'shadow-md', 'font-extrabold');
                     btn.classList.add('text-slate-400', 'font-bold');
                 }
             });
@@ -1009,17 +970,17 @@
             const kokpitText = document.getElementById('kokpit-status-text');
 
             if (state.isOnline) {
-                if (statusBadge) statusBadge.className = "px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-400/15 text-[#00FFA3] border border-[#00FFA3]/50 flex items-center gap-1 shadow-[0_0_10px_rgba(0,255,163,0.2)] active:scale-95 transition";
-                if (statusDot) statusDot.className = "w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse";
+                if (statusBadge) statusBadge.className = "px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center gap-1 active:scale-95 transition";
+                if (statusDot) statusDot.className = "w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse";
                 if (statusText) statusText.textContent = "ONLINE";
-                if (kokpitDot) kokpitDot.className = "w-2 h-2 rounded-full bg-[#00FFA3] shadow-[0_0_8px_#00FFA3]";
+                if (kokpitDot) kokpitDot.className = "w-2 h-2 rounded-full bg-emerald-400";
                 if (kokpitText) kokpitText.textContent = "ONLINE";
                 showToast("Mode ONLINE Cloud aktif • Jangkauan Unlimited");
             } else {
-                if (statusBadge) statusBadge.className = "px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/50 flex items-center gap-1 shadow-[0_0_10px_rgba(56,189,248,0.25)] active:scale-95 transition";
+                if (statusBadge) statusBadge.className = "px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/40 flex items-center gap-1 active:scale-95 transition";
                 if (statusDot) statusDot.className = "w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse";
                 if (statusText) statusText.textContent = "OFFLINE MESH";
-                if (kokpitDot) kokpitDot.className = "w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]";
+                if (kokpitDot) kokpitDot.className = "w-2 h-2 rounded-full bg-sky-400";
                 if (kokpitText) kokpitText.textContent = "OFFLINE";
                 showToast("Mode OFFLINE Mesh aktif • Bluetooth LE & Wi-Fi Direct P2P");
             }
@@ -1036,8 +997,95 @@
             showToast("Memindai frekuensi Bluetooth LE & Wi-Fi Direct di sekitar...");
             setTimeout(() => {
                 if (btn) btn.classList.remove('animate-spin');
-                showToast("2 Rider ditemukan dalam jangkauan Mesh Multi-Hop.");
+                if (!state.hasJoinedRoom) {
+                    showToast("Belum tergabung di room PIN. Masukkan 4-Digit PIN Konvoi untuk sinkronisasi rider.");
+                } else {
+                    renderRoomMembersList();
+                    showToast(`${state.roomMembers.length} Rider terverifikasi di Room #${state.convoyPin}.`);
+                }
             }, 1200);
+        }
+
+        function buildRoomMembersForPin(code) {
+            const activeBike = state.bikes[state.activeBikeIndex];
+            return [
+                {
+                    name: state.profile.name,
+                    role: state.profile.role,
+                    vehicle: `${activeBike.type} • ${activeBike.name}`,
+                    plate: activeBike.plate,
+                    avatar: state.profile.avatar,
+                    hop: 'HOST / ANDA',
+                    signal: 'Sinyal Lokal 100%',
+                    latOffset: 0,
+                    lngOffset: 0,
+                    isMe: true
+                }
+            ];
+        }
+
+        function renderRoomMembersList() {
+            const offlineList = document.getElementById('offline-nodes-list');
+            const offlineCount = document.getElementById('offline-nodes-count');
+            const bannerList = document.getElementById('banner-members-list');
+            const bannerCount = document.getElementById('banner-member-count');
+
+            if (!state.hasJoinedRoom || state.roomMembers.length === 0) {
+                if (offlineCount) offlineCount.textContent = '0 Rider';
+                if (offlineList) {
+                    offlineList.innerHTML = `
+                        <div class="bg-brand-darkBg/80 border border-dashed border-brand-border rounded-xl p-4 text-center space-y-1">
+                            <p class="text-xs font-bold text-slate-300">Belum ada rider terdeteksi di room</p>
+                            <p class="text-[10px] text-slate-400">Gabung atau buat room menggunakan 4-Digit PIN Konvoi untuk melihat daftar anggota & profil rider.</p>
+                        </div>`;
+                }
+                if (bannerList) bannerList.innerHTML = '';
+                return;
+            }
+
+            const otherCount = state.roomMembers.length - 1;
+            if (offlineCount) offlineCount.textContent = `${state.roomMembers.length} Rider`;
+            if (bannerCount) {
+                bannerCount.textContent = otherCount > 0
+                    ? `${state.roomMembers.length} Rider Terhubung • Audio Intercom Siap`
+                    : `1 Rider (Anda) • Menunggu rider lain gabung PIN #${state.convoyPin}`;
+            }
+
+            if (offlineList) {
+                offlineList.innerHTML = state.roomMembers.map(member => `
+                    <div class="bg-brand-darkBg/80 border ${member.isMe ? 'border-brand-orange/50' : 'border-brand-border'} rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <img src="${member.avatar}" onerror="this.src='https://placehold.co/100x100/1E2430/FF6B00?text=RDR'" class="w-9 h-9 rounded-full object-cover border ${member.isMe ? 'border-brand-orange' : 'border-emerald-400'} shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="text-xs font-extrabold text-white truncate">${member.name}</p>
+                                    <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-brand-orange/20 text-brand-orange shrink-0">${member.role}</span>
+                                </div>
+                                <p class="text-[10px] text-slate-300 truncate">${member.vehicle} • <span class="font-mono text-amber-400">${member.plate}</span></p>
+                                <p class="text-[9px] text-slate-400 truncate">${member.hop} • ${member.signal}</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded ${member.isMe ? 'bg-brand-orange/15 text-brand-orange' : 'bg-emerald-500/15 text-emerald-400'} text-[9px] font-extrabold shrink-0">
+                            ${member.isMe ? 'ANDA' : 'TERHUBUNG'}
+                        </span>
+                    </div>
+                `).join('');
+            }
+
+            if (bannerList) {
+                bannerList.innerHTML = state.roomMembers.map(member => `
+                    <div class="flex items-center justify-between bg-brand-darkBg/70 rounded-xl px-2.5 py-1.5 border border-brand-border/60">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <img src="${member.avatar}" onerror="this.src='https://placehold.co/100x100/1E2430/FF6B00?text=RDR'" class="w-7 h-7 rounded-full object-cover border border-brand-orange/60 shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold text-white truncate">${member.name} <span class="text-[9px] text-brand-orange font-semibold">(${member.role})</span></p>
+                                <p class="text-[9px] text-slate-400 truncate">${member.vehicle} • ${member.plate}</p>
+                            </div>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    </div>
+                `).join('');
+            }
         }
 
         // ==================== PIN KONVOI & BUAT ROOM ====================
@@ -1048,13 +1096,13 @@
             const panelCreate = document.getElementById('panel-create-pin');
 
             if (mode === 'join') {
-                btnJoin.className = "py-2.5 px-2 rounded-lg electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider transition";
-                btnCreate.className = "py-2.5 px-2 rounded-lg text-slate-400 font-bold text-xs tracking-wider hover:text-cyan-300 transition leading-tight";
+                btnJoin.className = "py-2.5 px-2 rounded-lg bg-brand-orange text-white font-extrabold text-xs tracking-wider shadow transition";
+                btnCreate.className = "py-2.5 px-2 rounded-lg text-slate-400 font-bold text-xs tracking-wider hover:text-white transition leading-tight";
                 panelJoin.classList.remove('hidden');
                 panelCreate.classList.add('hidden');
             } else {
-                btnCreate.className = "py-2.5 px-2 rounded-lg electric-glow-btn text-slate-950 font-extrabold text-xs tracking-wider transition leading-tight";
-                btnJoin.className = "py-2.5 px-2 rounded-lg text-slate-400 font-bold text-xs tracking-wider hover:text-cyan-300 transition";
+                btnCreate.className = "py-2.5 px-2 rounded-lg bg-brand-orange text-white font-extrabold text-xs tracking-wider shadow transition leading-tight";
+                btnJoin.className = "py-2.5 px-2 rounded-lg text-slate-400 font-bold text-xs tracking-wider hover:text-white transition";
                 panelCreate.classList.remove('hidden');
                 panelJoin.classList.add('hidden');
             }
@@ -1083,10 +1131,20 @@
                 return;
             }
             state.convoyPin = code;
+            state.convoyTitle = `Room Konvoi #${code}`;
+            state.hasJoinedRoom = true;
             state.isConvoyMode = true;
+            state.roomMembers = buildRoomMembersForPin(code);
+            document.getElementById('active-convoy-banner').classList.remove('hidden');
+            document.getElementById('banner-title').textContent = state.convoyTitle;
             document.getElementById('banner-pin').textContent = code;
             document.getElementById('kokpit-mode-label').textContent = `Mode Konvoi • ${code}`;
-            showToast(`Berhasil terhubung ke Channel Konvoi #${code}!`);
+            document.getElementById('kokpit-mode-dot').className = "w-2 h-2 rounded-full bg-brand-orange shrink-0";
+            updateIntercomAudioStatus();
+            renderRoomMembersList();
+            syncPeerMarkersOnMap();
+            appendRadioLog("SISTEM", `Berhasil masuk ke room #${code}. Audio Intercom otomatis terhubung via Bluetooth/Speaker HP.`, "#4ADE80");
+            showToast(`Berhasil gabung Room #${code}! Intercom suara langsung aktif.`);
             switchMainTab('kokpit');
         }
 
@@ -1100,26 +1158,467 @@
             const pin = document.getElementById('generated-pin').textContent;
             state.convoyTitle = nameInput || 'Konvoi BROMOCOM';
             state.convoyPin = pin;
+            state.hasJoinedRoom = true;
             state.isConvoyMode = true;
+            state.roomMembers = buildRoomMembersForPin(pin);
+            document.getElementById('active-convoy-banner').classList.remove('hidden');
             document.getElementById('banner-title').textContent = state.convoyTitle;
             document.getElementById('banner-pin').textContent = pin;
             document.getElementById('kokpit-mode-label').textContent = `Mode Konvoi • ${pin}`;
-            showToast(`Room "${state.convoyTitle}" (PIN: ${pin}) siap digunakan!`);
+            document.getElementById('kokpit-mode-dot').className = "w-2 h-2 rounded-full bg-brand-orange shrink-0";
+            updateIntercomAudioStatus();
+            renderRoomMembersList();
+            syncPeerMarkersOnMap();
+            appendRadioLog("SISTEM", `Room "${state.convoyTitle}" (#${pin}) aktif. Audio intercom Bluetooth/Speaker HP otomatis tersambung.`, "#FF6B00");
+            showToast(`Room "${state.convoyTitle}" (PIN: ${pin}) siap! Intercom otomatis aktif.`);
             switchMainTab('kokpit');
+            setTimeout(() => openShareRoomModal(), 350);
+        }
+
+        // ==================== SHARE ROOM KONVOI ====================
+        function buildShareInviteMessage() {
+            const pin = state.convoyPin || document.getElementById('generated-pin')?.textContent || '2026';
+            const title = state.convoyTitle || 'Konvoi BROMOCOM';
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const inviteUrl = `${baseUrl}?pin=${pin}`;
+            return `🏍️ *GABUNG KONVOI BROMOCOM!*\nRombongan: *${title}*\nRoad Captain / Host: *${state.profile.name}*\n🔑 PIN Room: *${pin}*\n\nBuka BROMOCOM & masukkan PIN *${pin}* untuk terhubung ke peta GPS & intercom suara langsung:\n${inviteUrl}`;
+        }
+
+        function openShareRoomModal() {
+            if (!state.hasJoinedRoom) {
+                showToast("Buat atau gabung ke room konvoi terlebih dahulu untuk membagikan PIN.");
+                return;
+            }
+            const modal = document.getElementById('share-room-modal');
+            document.getElementById('share-room-subtitle').textContent = state.convoyTitle;
+            document.getElementById('share-pin-display').textContent = state.convoyPin;
+            document.getElementById('share-invite-text').value = buildShareInviteMessage();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeShareRoomModal() {
+            const modal = document.getElementById('share-room-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function copyRoomInvite() {
+            const textarea = document.getElementById('share-invite-text');
+            if (!textarea) return;
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(`Undangan & PIN Room #${state.convoyPin} berhasil disalin!`);
+            } catch (e) {
+                showToast(`PIN Room Anda: ${state.convoyPin}`);
+            }
+        }
+
+        async function nativeShareRoom() {
+            const text = buildShareInviteMessage();
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: `Gabung Konvoi ${state.convoyTitle} - BROMOCOM`,
+                        text: text
+                    });
+                    showToast("Undangan room konvoi dibagikan!");
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            copyRoomInvite();
         }
 
         function toggleRidingMode() {
+            if (!state.hasJoinedRoom) {
+                showToast("Anda belum tergabung di room. Masukkan 4-Digit PIN Konvoi terlebih dahulu.");
+                switchMainTab('konvoi');
+                return;
+            }
             state.isConvoyMode = !state.isConvoyMode;
             const label = document.getElementById('kokpit-mode-label');
             const dot = document.getElementById('kokpit-mode-dot');
             if (state.isConvoyMode) {
                 label.textContent = `Mode Konvoi • ${state.convoyPin}`;
-                dot.className = "w-2 h-2 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF] shrink-0";
-                showToast(`Mode Konvoi aktif (PIN #${state.convoyPin})`);
+                dot.className = "w-2 h-2 rounded-full bg-brand-orange shrink-0";
+                updateIntercomAudioStatus();
+                syncPeerMarkersOnMap();
+                showToast(`Mode Konvoi aktif • Intercom terhubung langsung`);
             } else {
                 label.textContent = "Mode Solo • Telemetry";
-                dot.className = "w-2 h-2 rounded-full bg-[#B8FF00] shadow-[0_0_8px_#B8FF00] shrink-0";
-                showToast("Mode Solo aktif • Perekam GPS & kecepatan pribadi");
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+                updateIntercomAudioStatus();
+                syncPeerMarkersOnMap();
+                showToast("Mode Solo aktif • Rekan konvoi disembunyikan dari peta");
+            }
+        }
+
+        function updateIntercomAudioStatus() {
+            const pill = document.getElementById('intercom-live-pill');
+            const dot = document.getElementById('intercom-live-dot');
+            const title = document.getElementById('intercom-live-title');
+            const sub = document.getElementById('intercom-live-sub');
+            if (!pill || !dot || !title || !sub) return;
+
+            if (state.hasJoinedRoom && state.isConvoyMode) {
+                pill.className = "flex flex-col items-center justify-center px-3 py-1.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-center";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                title.className = "text-[11px] font-extrabold text-emerald-400 tracking-wide";
+                title.textContent = "INTERCOM LIVE";
+                sub.textContent = "BT Helm / Speaker Aktif";
+                playRadioBeep(1046, 0.08);
+            } else {
+                pill.className = "flex flex-col items-center justify-center px-3 py-1.5 rounded-2xl bg-[#1E2430]/90 border border-brand-border/80 text-center";
+                dot.className = "w-2 h-2 rounded-full bg-slate-400";
+                title.className = "text-[11px] font-extrabold text-slate-300 tracking-wide";
+                title.textContent = "AUDIO STANDBY";
+                sub.textContent = "Bluetooth / Speaker HP";
+            }
+        }
+
+        // ==================== EDIT PROFIL RIDER & KENDARAAN ====================
+// ... existing code ... -->
+        // ==================== GOOGLE MAPS REAL-TIME & LEAFLET FALLBACK ====================
+        let riderMap = null;
+        let userMarker = null;
+        let leafletPeerMarkers = [];
+        let routeLine = null;
+
+        let mapEngine = 'none';
+        let gMap = null;
+        let gUserOverlay = null;
+        let gPeerOverlays = [];
+        let gRouteLine = null;
+
+        let userLatLng = [-7.3489, 112.6625];
+
+        function openGpsPermissionModal() {
+            if (state.gpsPermissionGranted) return;
+            const modal = document.getElementById('gps-permission-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function dismissGpsPermissionModal() {
+            const modal = document.getElementById('gps-permission-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function calculateHaversineMeters(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        function updateSpeedDisplay(kmh, sourceText) {
+            const speedVal = Math.max(0, Math.round(kmh));
+            state.currentSpeed = speedVal;
+            const speedEl = document.getElementById('hud-speed');
+            const srcEl = document.getElementById('hud-speed-source');
+            if (speedEl) speedEl.textContent = speedVal;
+            if (srcEl && sourceText) srcEl.textContent = sourceText;
+        }
+
+        function applyNewCoordinates(lat, lng, gpsSpeedMps = null) {
+            const now = Date.now();
+            if (typeof gpsSpeedMps === 'number' && !Number.isNaN(gpsSpeedMps) && gpsSpeedMps >= 0) {
+                updateSpeedDisplay(gpsSpeedMps * 3.6, 'GPS SATELLITE');
+            } else if (state.lastGpsFix) {
+                const dtSec = (now - state.lastGpsFix.time) / 1000;
+                if (dtSec > 0.4) {
+                    const distM = calculateHaversineMeters(state.lastGpsFix.lat, state.lastGpsFix.lng, lat, lng);
+                    const calcKmh = distM > 0.35 ? (distM / dtSec) * 3.6 : 0;
+                    updateSpeedDisplay(calcKmh, 'GPS REAL-TIME');
+                }
+            }
+            state.lastGpsFix = { lat, lng, time: now };
+            userLatLng = [lat, lng];
+
+            if (mapEngine === 'google' && gMap) {
+                gMap.setCenter({ lat, lng });
+                if (gUserOverlay) gUserOverlay.setPosition(new google.maps.LatLng(lat, lng));
+                syncPeerMarkersOnMap();
+            } else if (riderMap && userMarker) {
+                userMarker.setLatLng(userLatLng);
+                riderMap.setView(userLatLng, riderMap.getZoom());
+                syncPeerMarkersOnMap();
+            }
+        }
+
+        function requestRealtimeLocationPermission() {
+            const statusBox = document.getElementById('gps-permission-status');
+            if (!('geolocation' in navigator)) {
+                if (statusBox) {
+                    statusBox.classList.remove('hidden');
+                    statusBox.textContent = "Perangkat/browser ini tidak mendukung sensor GPS.";
+                }
+                return;
+            }
+
+            if (statusBox) {
+                statusBox.classList.remove('hidden');
+                statusBox.textContent = "Meminta izin lokasi satelit & mengunci koordinat...";
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    state.gpsPermissionGranted = true;
+                    dismissGpsPermissionModal();
+                    initRealtimeMap();
+                    applyNewCoordinates(pos.coords.latitude, pos.coords.longitude, pos.coords.speed);
+                    showToast("Lokasi GPS real-time terkunci! Kecepatan & posisi aktif.");
+                    startContinuousGpsWatch();
+                },
+                (err) => {
+                    if (statusBox) {
+                        statusBox.classList.remove('hidden');
+                        statusBox.textContent = err.code === 1
+                            ? "Izin lokasi ditolak. Aktifkan izin Lokasi/GPS di pengaturan browser HP Anda lalu coba lagi."
+                            : "Sinyal GPS lemah, mencoba mengunci koordinat ulang...";
+                    }
+                    showToast("Gagal memperoleh izin GPS perangkat.");
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+        }
+
+        function startContinuousGpsWatch() {
+            if (!('geolocation' in navigator) || state.gpsWatchId !== null) return;
+            state.gpsWatchId = navigator.geolocation.watchPosition(
+                (pos) => {
+                    state.gpsPermissionGranted = true;
+                    applyNewCoordinates(pos.coords.latitude, pos.coords.longitude, pos.coords.speed);
+                },
+                () => {},
+                { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+            );
+        }
+
+        const googleDarkMapStyle = [
+            { elementType: "geometry", stylers: [{ color: "#14171F" }] },
+            { elementType: "labels.text.stroke", stylers: [{ color: "#14171F" }] },
+            { elementType: "labels.text.fill", stylers: [{ color: "#8A94A6" }] },
+            { featureType: "road", elementType: "geometry", stylers: [{ color: "#232936" }] },
+            { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#3A322D" }] },
+            { featureType: "water", elementType: "geometry", stylers: [{ color: "#0D1117" }] },
+            { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] }
+        ];
+
+        function buildUserMarkerHtml() {
+            return `
+                <div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);pointer-events:none;">
+                    <div class="rider-marker-me" style="width:46px;height:46px;border-radius:9999px;border:3px solid #FF6B00;overflow:hidden;background:#1E2430;box-shadow:0 4px 16px rgba(0,0,0,0.75);">
+                        <img src="${state.profile.avatar}" onerror="this.src='https://placehold.co/100x100/1E2430/FF6B00?text=RDR'" style="width:100%;height:100%;object-fit:cover;">
+                    </div>
+                    <div style="margin-top:4px;padding:2px 10px;border-radius:8px;background:rgba(15,19,26,0.92);color:#FFFFFF;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid rgba(255,255,255,0.12);box-shadow:0 4px 10px rgba(0,0,0,0.6);">
+                        Anda
+                    </div>
+                    <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #FF6B00;margin-top:2px;"></div>
+                </div>
+            `;
+        }
+
+        function initRealtimeMap() {
+            if (mapEngine !== 'none') return;
+            const mapContainer = document.getElementById('realtime-map');
+            if (!mapContainer) return;
+
+            if (typeof google !== 'undefined' && google.maps) {
+                try {
+                    mapEngine = 'google';
+                    gMap = new google.maps.Map(mapContainer, {
+                        center: { lat: userLatLng[0], lng: userLatLng[1] },
+                        zoom: 16,
+                        styles: googleDarkMapStyle,
+                        disableDefaultUI: true,
+                        gestureHandling: 'greedy'
+                    });
+
+                    class CustomRiderOverlay extends google.maps.OverlayView {
+                        constructor(position, htmlContent) {
+                            super();
+                            this.position = position;
+                            this.htmlContent = htmlContent;
+                            this.div = null;
+                        }
+                        onAdd() {
+                            this.div = document.createElement('div');
+                            this.div.style.position = 'absolute';
+                            this.div.innerHTML = this.htmlContent;
+                            this.getPanes().overlayMouseTarget.appendChild(this.div);
+                        }
+                        draw() {
+                            if (!this.div) return;
+                            const projection = this.getProjection();
+                            if (!projection) return;
+                            const point = projection.fromLatLngToDivPixel(this.position);
+                            if (point) {
+                                this.div.style.left = point.x + 'px';
+                                this.div.style.top = point.y + 'px';
+                            }
+                        }
+                        onRemove() {
+                            if (this.div && this.div.parentNode) {
+                                this.div.parentNode.removeChild(this.div);
+                                this.div = null;
+                            }
+                        }
+                        setPosition(pos) {
+                            this.position = pos;
+                            this.draw();
+                        }
+                        setHtml(html) {
+                            this.htmlContent = html;
+                            if (this.div) this.div.innerHTML = html;
+                        }
+                    }
+
+                    window.CustomRiderOverlay = CustomRiderOverlay;
+                    gUserOverlay = new CustomRiderOverlay(
+                        new google.maps.LatLng(userLatLng[0], userLatLng[1]),
+                        buildUserMarkerHtml()
+                    );
+                    gUserOverlay.setMap(gMap);
+                    syncPeerMarkersOnMap();
+                    return;
+                } catch (e) {
+                    mapEngine = 'none';
+                }
+            }
+
+            if (typeof L !== 'undefined') {
+                mapEngine = 'leaflet';
+                riderMap = L.map('realtime-map', { zoomControl: false, attributionControl: false }).setView(userLatLng, 16);
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                    maxZoom: 19
+                }).addTo(riderMap);
+
+                const meIcon = L.divIcon({
+                    className: 'custom-me-marker',
+                    html: buildUserMarkerHtml(),
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0]
+                });
+                userMarker = L.marker(userLatLng, { icon: meIcon }).addTo(riderMap);
+                syncPeerMarkersOnMap();
+            }
+        }
+
+        function refreshUserMarkerAppearance() {
+            if (mapEngine === 'google' && gUserOverlay) {
+                gUserOverlay.setHtml(buildUserMarkerHtml());
+            } else if (mapEngine === 'leaflet' && userMarker) {
+                const meIcon = L.divIcon({
+                    className: 'custom-me-marker',
+                    html: buildUserMarkerHtml(),
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0]
+                });
+                userMarker.setIcon(meIcon);
+            }
+        }
+
+        function syncPeerMarkersOnMap() {
+            if (mapEngine === 'google' && gMap) {
+                gPeerOverlays.forEach(ov => ov.setMap(null));
+                gPeerOverlays = [];
+                if (gRouteLine) {
+                    gRouteLine.setMap(null);
+                    gRouteLine = null;
+                }
+                if (!state.hasJoinedRoom || !state.isConvoyMode) return;
+
+                const peers = state.roomMembers.filter(m => !m.isMe);
+                const pathCoords = [{ lat: userLatLng[0], lng: userLatLng[1] }];
+                peers.forEach(peer => {
+                    const pLat = userLatLng[0] + (peer.latOffset || 0.0012);
+                    const pLng = userLatLng[1] + (peer.lngOffset || 0.0012);
+                    pathCoords.push({ lat: pLat, lng: pLng });
+                    const peerHtml = `
+                        <div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);">
+                            <div style="width:38px;height:38px;border-radius:9999px;border:2px solid #10B981;overflow:hidden;background:#1E2430;">
+                                <img src="${peer.avatar}" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div style="margin-top:3px;padding:1px 8px;border-radius:6px;background:rgba(15,19,26,0.9);color:#34D399;font-size:10px;font-weight:800;white-space:nowrap;">
+                                ${peer.name}
+                            </div>
+                        </div>
+                    `;
+                    const ov = new window.CustomRiderOverlay(new google.maps.LatLng(pLat, pLng), peerHtml);
+                    ov.setMap(gMap);
+                    gPeerOverlays.push(ov);
+                });
+
+                if (pathCoords.length > 1) {
+                    gRouteLine = new google.maps.Polyline({
+                        path: pathCoords,
+                        geodesic: true,
+                        strokeColor: '#FF6B00',
+                        strokeOpacity: 0.85,
+                        strokeWeight: 3
+                    });
+                    gRouteLine.setMap(gMap);
+                }
+            } else if (mapEngine === 'leaflet' && riderMap) {
+                leafletPeerMarkers.forEach(m => riderMap.removeLayer(m));
+                leafletPeerMarkers = [];
+                if (routeLine) {
+                    riderMap.removeLayer(routeLine);
+                    routeLine = null;
+                }
+                if (!state.hasJoinedRoom || !state.isConvoyMode) return;
+
+                const peers = state.roomMembers.filter(m => !m.isMe);
+                const latLngs = [userLatLng];
+                peers.forEach(peer => {
+                    const pCoord = [userLatLng[0] + (peer.latOffset || 0.0012), userLatLng[1] + (peer.lngOffset || 0.0012)];
+                    latLngs.push(pCoord);
+                    const pIcon = L.divIcon({
+                        className: 'peer-marker',
+                        html: `<div style="display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);">
+                            <div style="width:36px;height:36px;border-radius:9999px;border:2px solid #10B981;overflow:hidden;"><img src="${peer.avatar}" style="width:100%;height:100%;object-fit:cover;"></div>
+                            <span style="margin-top:2px;padding:1px 6px;border-radius:6px;background:#0F131A;color:#34D399;font-size:10px;font-weight:800;">${peer.name}</span>
+                        </div>`,
+                        iconSize: [0, 0]
+                    });
+                    const m = L.marker(pCoord, { icon: pIcon }).addTo(riderMap);
+                    leafletPeerMarkers.push(m);
+                });
+
+                if (latLngs.length > 1) {
+                    routeLine = L.polyline(latLngs, { color: '#FF6B00', weight: 3, dashArray: '6, 6' }).addTo(riderMap);
+                }
+            }
+        }
+
+        function recenterMap() {
+            if (mapEngine === 'google' && gMap) {
+                gMap.setCenter({ lat: userLatLng[0], lng: userLatLng[1] });
+                gMap.setZoom(16);
+            } else if (riderMap) {
+                riderMap.setView(userLatLng, 16);
+            }
+            if (!state.gpsPermissionGranted) {
+                openGpsPermissionModal();
+            } else {
+                showToast("Peta dipusatkan ke koordinat GPS Anda");
             }
         }
 
@@ -1127,17 +1626,15 @@
         function openEditProfileModal() {
             const modal = document.getElementById('edit-profile-modal');
             const activeBike = state.bikes[state.activeBikeIndex];
-
             document.getElementById('edit-avatar-preview').src = state.profile.avatar;
             document.getElementById('edit-profile-name').value = state.profile.name;
             document.getElementById('edit-profile-role').value = state.profile.role;
             document.getElementById('edit-profile-bio').value = state.profile.bio;
-
-            state.tempVehicleImg = activeBike.img;
-            document.getElementById('edit-vehicle-preview').src = activeBike.img;
             document.getElementById('edit-vehicle-type').value = activeBike.type;
             document.getElementById('edit-vehicle-name').value = activeBike.name;
             document.getElementById('edit-vehicle-plate').value = activeBike.plate;
+            state.tempVehicleImg = activeBike.img;
+            document.getElementById('edit-vehicle-preview').src = activeBike.img;
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1157,7 +1654,7 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = (e) => {
                 document.getElementById('edit-avatar-preview').src = e.target.result;
             };
             reader.readAsDataURL(file);
@@ -1172,7 +1669,7 @@
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = (e) => {
                 state.tempVehicleImg = e.target.result;
                 document.getElementById('edit-vehicle-preview').src = e.target.result;
             };
@@ -1190,11 +1687,7 @@
             const newVehPlate = document.getElementById('edit-vehicle-plate').value.trim().toUpperCase();
 
             if (!newName) {
-                showToast("Callsign / Nama Rider tidak boleh kosong.");
-                return;
-            }
-            if (!newVehName || !newVehPlate) {
-                showToast("Nama kendaraan dan plat nomor wajib diisi.");
+                showToast("Callsign / Nama Rider tidak boleh kosong!");
                 return;
             }
 
@@ -1205,97 +1698,118 @@
 
             const activeBike = state.bikes[state.activeBikeIndex];
             activeBike.type = newVehType;
-            activeBike.name = newVehName;
-            activeBike.plate = newVehPlate;
+            activeBike.name = newVehName || activeBike.name;
+            activeBike.plate = newVehPlate || activeBike.plate;
             activeBike.img = state.tempVehicleImg;
-            activeBike.spec = `${newVehType} • ${activeBike.odo}`;
+            activeBike.spec = `${activeBike.type} • ${activeBike.odo}`;
 
-            // Perbarui UI Profil & Dashboard
+            syncProfileUI();
+            renderGarageList();
+            if (state.hasJoinedRoom && state.roomMembers.length > 0) {
+                state.roomMembers[0].name = state.profile.name;
+                state.roomMembers[0].role = state.profile.role;
+                state.roomMembers[0].avatar = state.profile.avatar;
+                state.roomMembers[0].vehicle = `${activeBike.type} • ${activeBike.name}`;
+                state.roomMembers[0].plate = activeBike.plate;
+                renderRoomMembersList();
+            }
+            refreshUserMarkerAppearance();
+            closeEditProfileModal();
+            showToast(`Profil & Kendaraan ${newName} berhasil diperbarui!`);
+        }
+
+        function syncProfileUI() {
+            const activeBike = state.bikes[state.activeBikeIndex];
+            document.getElementById('profile-avatar-img').src = state.profile.avatar;
             document.getElementById('profile-display-name').textContent = state.profile.name;
             document.getElementById('profile-role-badge').textContent = state.profile.role;
-            document.getElementById('profile-avatar-img').src = state.profile.avatar;
-
+            document.getElementById('settings-avatar-img').src = state.profile.avatar;
             document.getElementById('settings-display-name').textContent = state.profile.name;
             document.getElementById('settings-bio-text').textContent = state.profile.bio;
-            document.getElementById('settings-avatar-img').src = state.profile.avatar;
 
-            document.getElementById('active-bike-subtitle').innerHTML = `<span class="text-[#00F0FF] font-bold">⚡</span> ${activeBike.type} • ${activeBike.name} • ${activeBike.plate}`;
+            document.getElementById('active-bike-subtitle').innerHTML = `<span class="text-brand-orange font-bold">o-o</span> ${activeBike.type} • ${activeBike.name} • ${activeBike.plate}`;
             document.getElementById('home-bike-img').src = activeBike.img;
             document.getElementById('home-bike-type-badge').textContent = activeBike.type;
             document.getElementById('home-bike-name').textContent = activeBike.name;
             document.getElementById('home-bike-plate').textContent = activeBike.plate;
-
-            // Perbarui kartu aktif di Garasi
-            const bikeCards = document.querySelectorAll('.bike-card');
-            if (bikeCards[state.activeBikeIndex]) {
-                const card = bikeCards[state.activeBikeIndex];
-                const imgEl = card.querySelector('img');
-                const titleEl = card.querySelector('h3');
-                const plateEl = card.querySelector('.font-mono');
-                const specEl = card.querySelector('p');
-                if (imgEl) imgEl.src = activeBike.img;
-                if (titleEl) titleEl.textContent = activeBike.name;
-                if (plateEl) plateEl.textContent = activeBike.plate;
-                if (specEl) specEl.textContent = activeBike.spec;
-            }
-
-            // Sinkronisasi avatar marker GPS di Kokpit
-            const mapAvatar = document.getElementById('map-user-avatar-img');
-            if (mapAvatar) mapAvatar.src = state.profile.avatar;
-
-            closeEditProfileModal();
-            showToast(`Profil & Kendaraan ${activeBike.name} (${activeBike.plate}) diperbarui!`);
         }
 
-        // ==================== GARASI & PEMILIHAN MOTOR ====================
+        // ==================== GARASI RIDER ====================
+        function renderGarageList() {
+            const listEl = document.getElementById('garage-list');
+            if (!listEl) return;
+
+            listEl.innerHTML = state.bikes.map((bike, idx) => {
+                const isSelected = idx === state.activeBikeIndex;
+                return `
+                    <div onclick="selectBike(${idx})" class="w-full bg-brand-cardBg border-2 ${isSelected ? 'border-brand-orange' : 'border-brand-border/80 hover:border-brand-border'} rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer transition relative">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${bike.img}" onerror="this.src='https://placehold.co/150x120/151922/FF6B00?text=MOTOR'" class="w-16 h-14 rounded-xl object-cover border border-brand-border shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    ${isSelected ? '<span class="px-1.5 py-0.5 rounded bg-brand-orange/20 text-brand-orange text-[9px] font-extrabold">DIGUNAKAN</span>' : ''}
+                                    <span class="text-[10px] font-mono font-bold text-amber-400">${bike.plate}</span>
+                                </div>
+                                <h3 class="font-extrabold text-sm text-white truncate mt-0.5">${bike.name}</h3>
+                                <p class="text-[11px] text-slate-400 truncate">${bike.spec}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteBike(event, ${idx})" title="Hapus Kendaraan" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 shrink-0 active:scale-90 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
         function selectBike(index) {
             state.activeBikeIndex = index;
-            const bike = state.bikes[index];
-            const cards = document.querySelectorAll('.bike-card');
+            renderGarageList();
+            syncProfileUI();
+            showToast(`Kendaraan aktif diubah ke ${state.bikes[index].name}`);
+        }
 
-            cards.forEach((card, idx) => {
-                const badge = card.querySelector('span');
-                if (idx === index) {
-                    card.classList.add('border-2', 'border-[#00F0FF]', 'shadow-[0_0_20px_rgba(0,240,255,0.2)]');
-                    if (badge) {
-                        badge.className = "px-2 py-0.5 rounded bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40 text-[10px] font-extrabold";
-                        badge.textContent = "DIGUNAKAN";
-                    }
-                } else {
-                    card.classList.remove('border-2', 'border-[#00F0FF]', 'shadow-[0_0_20px_rgba(0,240,255,0.2)]');
-                    if (badge) {
-                        badge.className = "px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold";
-                        badge.textContent = "CADANGAN";
-                    }
-                }
-            });
-
-            document.getElementById('odo-display').textContent = bike.odo;
-            document.getElementById('active-bike-subtitle').innerHTML = `<span class="text-[#00F0FF] font-bold">⚡</span> ${bike.type} • ${bike.name} • ${bike.plate}`;
-            document.getElementById('home-bike-img').src = bike.img;
-            document.getElementById('home-bike-type-badge').textContent = bike.type;
-            document.getElementById('home-bike-name').textContent = bike.name;
-            document.getElementById('home-bike-plate').textContent = bike.plate;
-
-            showToast(`Kendaraan aktif diganti ke ${bike.name}`);
+        function deleteBike(event, index) {
+            event.stopPropagation();
+            if (state.bikes.length <= 1) {
+                showToast("Minimal harus ada 1 kendaraan aktif di garasi!");
+                return;
+            }
+            const removed = state.bikes.splice(index, 1)[0];
+            if (state.activeBikeIndex >= state.bikes.length) {
+                state.activeBikeIndex = 0;
+            }
+            renderGarageList();
+            syncProfileUI();
+            showToast(`${removed.name} dihapus dari garasi.`);
         }
 
         function openAddBikeModal() {
-            openEditProfileModal();
-            showToast("Anda dapat memperbarui detail & foto kendaraan di form ini.");
+            const newIndex = state.bikes.length + 1;
+            state.bikes.push({
+                type: 'Matic / Maxi',
+                name: `Yamaha NMAX Turbo #${newIndex}`,
+                plate: `B ${1000 + newIndex} BMC`,
+                spec: 'Matic / Maxi • 155cc • ODO 0 KM',
+                odo: 'ODO 0 KM',
+                img: 'https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=300&q=80'
+            });
+            renderGarageList();
+            showToast("Kendaraan baru ditambahkan ke Garasi!");
         }
 
-        // ==================== MODAL REPORT BUG ====================
+        // ==================== LAPORAN BUG, LACI KOKPIT & AUDIO ====================
         function openReportModal() {
-            const m = document.getElementById('report-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
+            const modal = document.getElementById('report-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeReportModal() {
-            const m = document.getElementById('report-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
+            const modal = document.getElementById('report-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         function submitReport() {
@@ -1306,422 +1820,89 @@
             }
             document.getElementById('report-text').value = '';
             closeReportModal();
-            showToast("Laporan terkirim ke tim BROMOCOM! Terima kasih.");
+            showToast("Terima kasih! Laporan berhasil dikirim ke tim BROMOCOM.");
         }
 
-        // ==================== KOKPIT DRAWER, PTT AUDIO & SINYAL CEPAT ====================
         function toggleKokpitDrawer() {
             const drawer = document.getElementById('kokpit-drawer');
             if (drawer) drawer.classList.toggle('hidden');
         }
 
         function playRadioBeep(freq = 880, duration = 0.08) {
+            const toggle = document.getElementById('toggle-roger-beep');
+            if (toggle && !toggle.checked) return;
             try {
-                const rogerCheck = document.getElementById('toggle-roger-beep');
-                if (rogerCheck && !rogerCheck.checked) return;
                 if (typeof Tone !== 'undefined') {
-                    const synth = new Tone.Synth({
-                        oscillator: { type: 'sine' },
-                        envelope: { attack: 0.005, decay: 0.05, sustain: 0.2, release: 0.05 }
-                    }).toDestination();
-                    synth.volume.value = -10;
+                    const synth = new Tone.Synth().toDestination();
                     synth.triggerAttackRelease(freq, duration);
                 }
             } catch (e) {}
         }
 
-        function startTalking(e) {
-            if (e) e.preventDefault();
-            if (state.isTalking) return;
-            state.isTalking = true;
-
-            const btn = document.getElementById('ptt-button');
-            const banner = document.getElementById('kokpit-tx-banner');
-            if (btn) btn.classList.add('ptt-pulse', 'scale-95');
-            if (banner) banner.classList.remove('hidden');
-
-            playRadioBeep(1046, 0.07);
-        }
-
-        function stopTalking(e) {
-            if (e) e.preventDefault();
-            if (!state.isTalking) return;
-            state.isTalking = false;
-
-            const btn = document.getElementById('ptt-button');
-            const banner = document.getElementById('kokpit-tx-banner');
-            if (btn) btn.classList.remove('ptt-pulse', 'scale-95');
-            if (banner) banner.classList.add('hidden');
-
-            playRadioBeep(784, 0.09);
-            appendRadioLog(state.profile.name, "Transmisi suara walkie-talkie selesai dikirim (02d).", "#B8FF00");
-        }
-
-        function sendQuickAlert(text, type) {
-            playRadioBeep(1200, 0.12);
-            appendRadioLog(state.profile.name, text, "#00F0FF");
-            showToast(`Sinyal Cepat Terkirim: ${text}`);
-        }
-
-        function triggerSosAlert() {
-            playRadioBeep(1480, 0.25);
-            appendRadioLog("🚨 DARURAT SOS", `${state.profile.name} mengirim sinyal SOS di koordinat (${userLatLng[0].toFixed(4)}, ${userLatLng[1].toFixed(4)})!`, "#FB7185");
-            showToast("🚨 SINYAL DARURAT SOS DIKIRIM KE SELURUH ROMBONGAN!");
-        }
-
-        function appendRadioLog(sender, message, color = "#00F0FF") {
+        function appendRadioLog(sender, msg, color = '#FF6B00') {
             const feed = document.getElementById('radio-feed');
             if (!feed) return;
-            const item = document.createElement('div');
-            item.className = "flex items-start gap-2";
-            item.innerHTML = `<span style="color:${color}" class="font-bold shrink-0">[${sender}]:</span><span class="text-slate-200">${message}</span>`;
-            feed.appendChild(item);
+            const row = document.createElement('div');
+            row.className = "flex items-start gap-2";
+            row.innerHTML = `<span style="color:${color}" class="font-bold shrink-0">[${sender}]:</span><span class="text-slate-200">${msg}</span>`;
+            feed.appendChild(row);
             feed.scrollTop = feed.scrollHeight;
         }
 
+        function sendQuickAlert(text, type) {
+            playRadioBeep(type === 'stop' ? 520 : 920, 0.12);
+            appendRadioLog(state.profile.name, text, '#FF6B00');
+            showToast(`Sinyal terkirim: ${text}`);
+        }
+
+        function triggerSosAlert() {
+            playRadioBeep(440, 0.35);
+            const msg = `🚨 DARURAT SOS dari ${state.profile.name}! Butuh bantuan di koordinat ${userLatLng[0].toFixed(5)}, ${userLatLng[1].toFixed(5)}`;
+            appendRadioLog("SOS DARURAT", msg, "#EF4444");
+            showToast("SINYAL DARURAT SOS DIPANCARKAN KE ROMBONGAN!");
+        }
+
+        let simInterval = null;
         function toggleSimulationSpeed() {
             state.isSimulatingSpeed = !state.isSimulatingSpeed;
             const btn = document.getElementById('btn-sim-ride');
-            if (btn) btn.textContent = state.isSimulatingSpeed ? 'Simulasi Gas: ON' : 'Simulasi Gas: OFF';
-        }
-
-        setInterval(() => {
-            if (state.activeTab === 'kokpit' && state.isSimulatingSpeed) {
-                const delta = Math.floor(Math.random() * 5) - 2;
-                state.currentSpeed = Math.max(18, Math.min(86, state.currentSpeed + delta));
-                const speedEl = document.getElementById('hud-speed');
-                if (speedEl) speedEl.textContent = state.currentSpeed;
-            }
-        }, 1200);
-
-        // ==================== GOOGLE MAPS REAL-TIME & LEAFLET FALLBACK ====================
-        let mapEngine = 'none';
-        let gMap = null;
-        let gUserOverlay = null;
-        let gRcOverlay = null;
-        let gSwpOverlay = null;
-        let gRouteLine = null;
-        let riderMap = null;
-        let userMarker = null;
-        let rcMarker = null;
-        let swpMarker = null;
-        let routeLine = null;
-        let userLatLng = [-7.391650, 112.648320];
-
-        // ==================== PERMINTAAN IZIN & UPDATE GPS REAL-TIME ====================
-        function openGpsPermissionModal() {
-            const modal = document.getElementById('gps-permission-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function dismissGpsPermissionModal() {
-            const modal = document.getElementById('gps-permission-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-            showToast("Menggunakan titik simulasi default. Ketuk tombol navigasi untuk meminta GPS.");
-        }
-
-        function applyNewCoordinates(latitude, longitude, speed = null) {
-            userLatLng = [latitude, longitude];
-
-            if (speed !== null && speed > 0.5) {
-                const kmh = Math.round(speed * 3.6);
-                state.isSimulatingSpeed = false;
-                const simBtn = document.getElementById('btn-sim-ride');
-                if (simBtn) simBtn.textContent = 'GPS Real Speed';
-                document.getElementById('hud-speed').textContent = kmh;
-            }
-
-            if (mapEngine === 'google' && gMap && gUserOverlay) {
-                const newCenter = new google.maps.LatLng(latitude, longitude);
-                const newRc = new google.maps.LatLng(latitude + 0.0022, longitude + 0.0015);
-                const newSwp = new google.maps.LatLng(latitude - 0.0018, longitude - 0.0012);
-                gUserOverlay.updatePosition(newCenter);
-                if (gRcOverlay) gRcOverlay.updatePosition(newRc);
-                if (gSwpOverlay) gSwpOverlay.updatePosition(newSwp);
-                if (gRouteLine) gRouteLine.setPath([newRc, newCenter, newSwp]);
-                gMap.panTo(newCenter);
-            } else if (riderMap && userMarker) {
-                userMarker.setLatLng(userLatLng);
-                rcMarker.setLatLng([latitude + 0.0022, longitude + 0.0015]);
-                swpMarker.setLatLng([latitude - 0.0018, longitude - 0.0012]);
-                routeLine.setLatLngs([rcMarker.getLatLng(), userLatLng, swpMarker.getLatLng()]);
-                riderMap.panTo(userLatLng);
-            }
-        }
-
-        function requestRealtimeLocationPermission() {
-            const statusBox = document.getElementById('gps-permission-status');
-            if (!('geolocation' in navigator)) {
-                if (statusBox) {
-                    statusBox.textContent = "Browser/perangkat ini tidak mendukung sensor GPS.";
-                    statusBox.classList.remove('hidden');
-                }
-                return;
-            }
-
-            if (statusBox) {
-                statusBox.textContent = "Meminta izin lokasi & mengunci satelit GPS...";
-                statusBox.classList.remove('hidden');
-            }
-
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    state.gpsPermissionGranted = true;
-                    const modal = document.getElementById('gps-permission-modal');
-                    if (modal) {
-                        modal.classList.add('hidden');
-                        modal.classList.remove('flex');
-                    }
-                    if (statusBox) statusBox.classList.add('hidden');
-
-                    const { latitude, longitude, speed } = pos.coords;
-                    applyNewCoordinates(latitude, longitude, speed);
-                    startLiveGpsTracking();
-                    showToast(`GPS Terkunci! Lokasi real-time aktif (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
-                },
-                (err) => {
-                    if (statusBox) {
-                        statusBox.textContent = err.code === 1
-                            ? "Izin lokasi ditolak. Aktifkan izin Lokasi (GPS) di pengaturan browser/HP Anda lalu coba lagi."
-                            : "Sinyal GPS belum terkunci. Pastikan GPS HP aktif lalu tekan Izinkan GPS.";
-                        statusBox.classList.remove('hidden');
-                    }
-                    showToast("Gagal mengakses lokasi GPS perangkat.");
-                },
-                {
-                    enableHighAccuracy: true,
-                    timeout: 12000,
-                    maximumAge: 0
-                }
-            );
-        }
-
-        window.addEventListener('load', () => {
-            if ('permissions' in navigator && navigator.permissions.query) {
-                navigator.permissions.query({ name: 'geolocation' }).then((result) => {
-                    if (result.state === 'granted') {
-                        state.gpsPermissionGranted = true;
-                        startLiveGpsTracking();
-                    } else {
-                        setTimeout(() => openGpsPermissionModal(), 600);
-                    }
-                }).catch(() => {
-                    setTimeout(() => openGpsPermissionModal(), 600);
-                });
+            if (state.isSimulatingSpeed) {
+                if (btn) btn.textContent = "Simulasi Gas: ON";
+                let simSpd = 12;
+                simInterval = setInterval(() => {
+                    simSpd = Math.min(88, Math.max(5, simSpd + (Math.random() * 14 - 5)));
+                    updateSpeedDisplay(simSpd, 'SIMULASI TELEMETRY');
+                }, 900);
+                showToast("Simulasi kecepatan touring diaktifkan");
             } else {
-                setTimeout(() => openGpsPermissionModal(), 600);
+                if (btn) btn.textContent = "Simulasi Gas: OFF";
+                clearInterval(simInterval);
+                updateSpeedDisplay(0, 'GPS SPEED');
+                showToast("Simulasi kecepatan dihentikan");
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGarageList();
+            syncProfileUI();
+            const urlParams = new URLSearchParams(window.location.search);
+            const sharedPin = urlParams.get('pin');
+            if (sharedPin && /^\d{4}$/.test(sharedPin)) {
+                const boxes = document.querySelectorAll('.pin-box');
+                sharedPin.split('').forEach((digit, idx) => {
+                    if (boxes[idx]) boxes[idx].value = digit;
+                });
+                showToast(`PIN Undangan #${sharedPin} terisi otomatis! Tekan GABUNG KONVOI SEKARANG.`);
+            }
+            if ('geolocation' in navigator) {
+                navigator.permissions?.query({ name: 'geolocation' }).then(res => {
+                    if (res.state === 'granted') {
+                        state.gpsPermissionGranted = true;
+                        startContinuousGpsWatch();
+                    }
+                }).catch(() => {});
             }
         });
-
-        window.gm_authFailure = function() {
-            mapEngine = 'none';
-            initLeafletFallbackMap();
-        };
-
-        const cyberDarkMapStyle = [
-            { elementType: "geometry", stylers: [{ color: "#090E1A" }] },
-            { elementType: "labels.text.stroke", stylers: [{ color: "#050811" }] },
-            { elementType: "labels.text.fill", stylers: [{ color: "#64748B" }] },
-            { featureType: "road", elementType: "geometry", stylers: [{ color: "#15223B" }] },
-            { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#0B1324" }] },
-            { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#1E3A5F" }] },
-            { featureType: "road.highway", elementType: "geometry.stroke", stylers: [{ color: "#00F0FF" }, { weight: 0.5 }] },
-            { featureType: "water", elementType: "geometry", stylers: [{ color: "#04070F" }] },
-            { featureType: "poi", elementType: "labels", stylers: [{ visibility: "off" }] }
-        ];
-
-        function initRealtimeMap() {
-            if (mapEngine !== 'none') return;
-
-            if (window.google && window.google.maps) {
-                try {
-                    mapEngine = 'google';
-                    const centerPos = new google.maps.LatLng(userLatLng[0], userLatLng[1]);
-                    const rcPos = new google.maps.LatLng(userLatLng[0] + 0.0022, userLatLng[1] + 0.0015);
-                    const swpPos = new google.maps.LatLng(userLatLng[0] - 0.0018, userLatLng[1] - 0.0012);
-
-                    gMap = new google.maps.Map(document.getElementById('realtime-map'), {
-                        center: centerPos,
-                        zoom: 16,
-                        styles: cyberDarkMapStyle,
-                        disableDefaultUI: true,
-                        gestureHandling: 'greedy',
-                        backgroundColor: '#090E1A'
-                    });
-
-                    class CyberRiderOverlay extends google.maps.OverlayView {
-                        constructor(position, htmlContent, map) {
-                            super();
-                            this.position = position;
-                            this.htmlContent = htmlContent;
-                            this.div = null;
-                            this.setMap(map);
-                        }
-                        onAdd() {
-                            this.div = document.createElement('div');
-                            this.div.style.position = 'absolute';
-                            this.div.style.transform = 'translate(-50%, -50%)';
-                            this.div.innerHTML = this.htmlContent;
-                            const panes = this.getPanes();
-                            panes.overlayMouseTarget.appendChild(this.div);
-                        }
-                        draw() {
-                            if (!this.div) return;
-                            const projection = this.getProjection();
-                            if (!projection) return;
-                            const point = projection.fromLatLngToDivPixel(this.position);
-                            if (point) {
-                                this.div.style.left = point.x + 'px';
-                                this.div.style.top = point.y + 'px';
-                            }
-                        }
-                        updatePosition(newPos) {
-                            this.position = newPos;
-                            this.draw();
-                        }
-                        onRemove() {
-                            if (this.div && this.div.parentNode) {
-                                this.div.parentNode.removeChild(this.div);
-                            }
-                        }
-                    }
-
-                    const meHtml = `
-                        <div style="display:flex;flex-direction:column;align-items:center;">
-                            <div style="width:46px;height:46px;border-radius:9999px;border:3px solid #00F0FF;overflow:hidden;background:#080E1C;box-shadow:0 0 18px rgba(0,240,255,0.75);">
-                                <img id="map-user-avatar-img" src="${state.profile.avatar}" onerror="this.src='https://placehold.co/100x100/111A2E/00F0FF?text=ANDA'" style="width:100%;height:100%;object-fit:cover;">
-                            </div>
-                            <span style="margin-top:3px;background:rgba(5,8,17,0.95);color:#00F0FF;font-size:11px;font-weight:800;padding:2px 9px;border-radius:8px;border:1px solid rgba(0,240,255,0.5);">Anda</span>
-                            <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #B8FF00;margin-top:2px;"></div>
-                        </div>`;
-
-                    const rcHtml = `<div style="display:flex;flex-direction:column;align-items:center;"><div style="width:14px;height:14px;border-radius:9999px;background:#00FFA3;border:2px solid #050811;box-shadow:0 0 12px #00FFA3;"></div><span style="margin-top:2px;background:rgba(5,8,17,0.92);color:#00FFA3;font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid rgba(0,255,163,0.4);">RC • Raka</span></div>`;
-                    const swpHtml = `<div style="display:flex;flex-direction:column;align-items:center;"><div style="width:14px;height:14px;border-radius:9999px;background:#B8FF00;border:2px solid #050811;box-shadow:0 0 12px #B8FF00;"></div><span style="margin-top:2px;background:rgba(5,8,17,0.92);color:#B8FF00;font-size:9px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid rgba(184,255,0,0.4);">SWP • Dimas</span></div>`;
-
-                    gUserOverlay = new CyberRiderOverlay(centerPos, meHtml, gMap);
-                    gRcOverlay = new CyberRiderOverlay(rcPos, rcHtml, gMap);
-                    gSwpOverlay = new CyberRiderOverlay(swpPos, swpHtml, gMap);
-
-                    gRouteLine = new google.maps.Polyline({
-                        path: [rcPos, centerPos, swpPos],
-                        geodesic: true,
-                        strokeColor: '#00F0FF',
-                        strokeOpacity: 0.85,
-                        strokeWeight: 3,
-                        icons: [{
-                            icon: { path: 'M 0,-1 0,1', strokeOpacity: 1, scale: 3 },
-                            offset: '0',
-                            repeat: '14px'
-                        }],
-                        map: gMap
-                    });
-
-                    if (state.gpsPermissionGranted) startLiveGpsTracking();
-                    return;
-                } catch (err) {
-                    mapEngine = 'none';
-                }
-            }
-
-            initLeafletFallbackMap();
-        }
-
-        function initLeafletFallbackMap() {
-            if (mapEngine === 'leaflet') return;
-            mapEngine = 'leaflet';
-
-            riderMap = L.map('realtime-map', {
-                zoomControl: false,
-                attributionControl: false
-            }).setView(userLatLng, 16);
-
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                maxZoom: 19,
-                subdomains: 'abcd'
-            }).addTo(riderMap);
-
-            const meIcon = L.divIcon({
-                className: 'custom-me-marker',
-                html: `<div class="flex flex-col items-center -translate-x-1/2 -translate-y-1/2">
-                        <div class="rider-marker-me w-11 h-11 rounded-full border-[3px] border-[#00F0FF] overflow-hidden bg-[#080E1C] shadow-[0_0_18px_rgba(0,240,255,0.75)]">
-                            <img id="map-user-avatar-img" src="${state.profile.avatar}" onerror="this.src='https://placehold.co/100x100/111A2E/00F0FF?text=ANDA'" class="w-full h-full object-cover">
-                        </div>
-                        <span class="mt-1 bg-[#050811]/95 text-[#00F0FF] text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg shadow border border-cyan-500/40">Anda</span>
-                        <div class="w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-t-[7px] border-t-[#B8FF00] mt-0.5"></div>
-                       </div>`,
-                iconSize: [0, 0]
-            });
-
-            const rcIcon = L.divIcon({
-                className: 'custom-rc-marker',
-                html: `<div class="flex flex-col items-center -translate-x-1/2 -translate-y-1/2">
-                        <div class="w-3.5 h-3.5 rounded-full bg-[#00FFA3] border-2 border-[#050811] shadow-[0_0_12px_#00FFA3]"></div>
-                        <span class="mt-1 bg-[#050811]/90 text-[#00FFA3] text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow border border-[#00FFA3]/40 whitespace-nowrap">RC • Raka</span>
-                       </div>`,
-                iconSize: [0, 0]
-            });
-
-            const swpIcon = L.divIcon({
-                className: 'custom-swp-marker',
-                html: `<div class="flex flex-col items-center -translate-x-1/2 -translate-y-1/2">
-                        <div class="w-3.5 h-3.5 rounded-full bg-[#B8FF00] border-2 border-[#050811] shadow-[0_0_12px_#B8FF00]"></div>
-                        <span class="mt-1 bg-[#050811]/90 text-[#B8FF00] text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow border border-[#B8FF00]/40 whitespace-nowrap">SWP • Dimas</span>
-                       </div>`,
-                iconSize: [0, 0]
-            });
-
-            userMarker = L.marker(userLatLng, { icon: meIcon }).addTo(riderMap);
-            rcMarker = L.marker([userLatLng[0] + 0.0022, userLatLng[1] + 0.0015], { icon: rcIcon }).addTo(riderMap);
-            swpMarker = L.marker([userLatLng[0] - 0.0018, userLatLng[1] - 0.0012], { icon: swpIcon }).addTo(riderMap);
-
-            routeLine = L.polyline([
-                rcMarker.getLatLng(),
-                userLatLng,
-                swpMarker.getLatLng()
-            ], { color: '#00F0FF', weight: 3, opacity: 0.85, dashArray: '6, 6' }).addTo(riderMap);
-
-            if (state.gpsPermissionGranted) startLiveGpsTracking();
-        }
-
-        function startLiveGpsTracking() {
-            if (!('geolocation' in navigator)) return;
-            if (state.gpsWatchId !== null) return;
-
-            state.gpsWatchId = navigator.geolocation.watchPosition(
-                (pos) => {
-                    state.gpsPermissionGranted = true;
-                    const { latitude, longitude, speed } = pos.coords;
-                    applyNewCoordinates(latitude, longitude, speed);
-                },
-                () => {},
-                {
-                    enableHighAccuracy: true,
-                    maximumAge: 1000,
-                    timeout: 10000
-                }
-            );
-        }
-
-        function recenterMap() {
-            if (!state.gpsPermissionGranted) {
-                openGpsPermissionModal();
-                return;
-            }
-            if (mapEngine === 'google' && gMap && userLatLng) {
-                gMap.panTo({ lat: userLatLng[0], lng: userLatLng[1] });
-                gMap.setZoom(16);
-                showToast('Google Maps dipusatkan ke lokasi Anda.');
-            } else if (riderMap && userLatLng) {
-                riderMap.flyTo(userLatLng, 16, { duration: 0.8 });
-                showToast('Peta dipusatkan ke lokasi Anda.');
-            }
-        }
     </script>
 </body>
 </html>
